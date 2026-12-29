@@ -5,14 +5,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090D">
+
   <meta name="google-site-verification" content="mbAFBZ-cjfhgJ0pNfTfG7grYRY2FgIFkfCY6Uh--rD0">
-  <meta name="description" content="EDDI DIGITAL builds useful applications, websites and software solutions. Technology, made useful.">
+
+  <title>EDDI DIGITAL | Website Development, Apps & Software</title>
+
+  <meta name="description" content="EDDI DIGITAL builds modern websites, applications, CBT systems and practical software solutions. Discover digital technology designed to make everyday tasks easier.">
   <meta name="robots" content="index, follow">
+  <meta name="author" content="EDDI DIGITAL">
 
-  <title>EDDI DIGITAL — Technology, made useful.</title>
+  <link rel="canonical" href="https://eddi-digital-website.vercel.app/">
 
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EDDI DIGITAL — Technology, made useful.">
+  <meta property="og:description" content="We build modern websites, applications and practical software solutions designed to make everyday tasks easier.">
+  <meta property="og:url" content="https://eddi-digital-website.vercel.app/">
+  <meta property="og:site_name" content="EDDI DIGITAL">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="EDDI DIGITAL — Technology, made useful.">
+  <meta name="twitter:description" content="Modern websites, applications and useful software solutions.">
+
+  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%2309090D'/%3E%3Crect x='2' y='2' width='96' height='96' rx='21' fill='none' stroke='%239872E8' stroke-width='2'/%3E%3Cpath d='M69 25H31V75H69V65H43V55H64V45H43V35H69Z' fill='%239872E8'/%3E%3C/svg%3E">
 
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "EDDI DIGITAL",
+    "url": "https://eddi-digital-website.vercel.app/",
+    "description": "EDDI DIGITAL builds websites, applications, CBT systems and practical software solutions.",
+    "slogan": "Technology, made useful."
+  }
+  </script>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -127,7 +158,7 @@
       padding: 9px 16px;
     }
 
-    /* Mobile menu button */
+    /* Mobile navigation */
     .menu-toggle {
       display: none;
       width: 43px;
@@ -170,6 +201,7 @@
       outline-offset: 4px;
     }
 
+    /* Hero */
     .hero {
       min-height: 680px;
       display: flex;
@@ -284,6 +316,7 @@
       font-size: 14px;
     }
 
+    /* About */
     .about-grid {
       display: grid;
       grid-template-columns: 1.1fr .9fr;
@@ -321,19 +354,22 @@
       font-size: 13px;
     }
 
+    /* Services */
     .services {
       background: #0E0D13;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .service-grid, .product-grid {
+    .service-grid,
+    .product-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
 
-    .service-card, .product-card {
+    .service-card,
+    .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 15px;
@@ -341,7 +377,8 @@
       transition: .25s ease;
     }
 
-    .service-card:hover, .product-card:hover {
+    .service-card:hover,
+    .product-card:hover {
       transform: translateY(-5px);
       border-color: rgba(152,114,232,.55);
     }
@@ -358,16 +395,19 @@
       margin-bottom: 24px;
     }
 
-    .service-card h3, .product-card h3 {
+    .service-card h3,
+    .product-card h3 {
       font-size: 17px;
       margin-bottom: 12px;
     }
 
-    .service-card p, .product-card p {
+    .service-card p,
+    .product-card p {
       color: var(--muted);
       font-size: 13px;
     }
 
+    /* Products */
     .product-card {
       min-height: 235px;
       display: flex;
@@ -395,6 +435,7 @@
       margin-top: auto;
     }
 
+    /* Contact */
     .contact-panel {
       background: linear-gradient(130deg, #20192E, #111016);
       border: 1px solid rgba(152,114,232,.25);
@@ -421,6 +462,7 @@
       margin-top: 18px;
     }
 
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -444,6 +486,7 @@
       font-weight: 600;
     }
 
+    /* Responsive */
     @media (max-width: 760px) {
       nav {
         min-height: 68px;
@@ -538,7 +581,9 @@
         scroll-behavior: auto;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
       }
