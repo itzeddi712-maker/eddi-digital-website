@@ -5,19 +5,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090D">
+  <meta name="google-site-verification" content="mbAFBZ-cjfhgJ0pNfTfG7grYRY2FgIFkfCY6Uh--rD0">
 
-  <title>About EDDI DIGITAL | Our Vision, Mission & Philosophy</title>
-  <meta name="description" content="Discover the vision, mission, values and future direction of EDDI DIGITAL — an emerging technology brand exploring useful innovation and the possibilities of AI.">
+  <title>EDDI DIGITAL | Website Development, Apps & Software</title>
+  <meta name="description" content="EDDI DIGITAL explores modern websites, applications and practical software solutions. Discover technology designed to make everyday tasks easier.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://eddi-digital-website.vercel.app/about.html">
+  <meta name="author" content="EDDI DIGITAL">
+  <link rel="canonical" href="https://eddi-digital-website.vercel.app/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="About EDDI DIGITAL — Our Vision & Direction">
-  <meta property="og:description" content="Humanity and AI, building a better tomorrow. Discover what drives EDDI DIGITAL.">
-  <meta property="og:url" content="https://eddi-digital-website.vercel.app/about.html">
+  <meta property="og:title" content="EDDI DIGITAL — Technology, made useful.">
+  <meta property="og:description" content="We explore modern websites, applications and practical software solutions designed to make everyday tasks easier.">
+  <meta property="og:url" content="https://eddi-digital-website.vercel.app/">
+  <meta property="og:site_name" content="EDDI DIGITAL">
   <meta property="og:image" content="https://eddi-digital-website.vercel.app/EDDI%20DIGITAL_%20Futuristic%20Tech%20Branding.png">
+  <meta property="og:image:alt" content="EDDI DIGITAL — Technology, made useful.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EDDI DIGITAL — Technology, made useful.">
+  <meta name="twitter:description" content="Modern websites, applications and useful software solutions.">
+  <meta name="twitter:image" content="https://eddi-digital-website.vercel.app/EDDI%20DIGITAL_%20Futuristic%20Tech%20Branding.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%2309090D'/%3E%3Crect x='2' y='2' width='96' height='96' rx='21' fill='none' stroke='%239872E8' stroke-width='2'/%3E%3Cpath d='M69 25H31V75H69V65H43V55H64V45H43V35H69Z' fill='%239872E8'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "EDDI DIGITAL",
+    "url": "https://eddi-digital-website.vercel.app/",
+    "description": "EDDI DIGITAL explores websites, applications and practical software solutions.",
+    "slogan": "Technology, made useful."
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +47,7 @@
     :root {
       --bg: #09090D;
       --surface: #17151F;
-      --surface2: #201C2B;
+      --surface-light: #201C2B;
       --purple: #9872E8;
       --white: #F3F1F8;
       --muted: #A6A1B2;
@@ -36,25 +56,32 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
     body {
       background: var(--bg);
       color: var(--white);
       font-family: 'Inter', sans-serif;
-      line-height: 1.8;
+      line-height: 1.7;
       overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
 
-    .container { width: min(1050px, 90%); margin: auto; }
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
 
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9,9,13,.9);
+      background: rgba(9,9,13,.88);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
@@ -62,9 +89,10 @@
     nav {
       min-height: 76px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 20px;
+      position: relative;
     }
 
     .brand {
@@ -79,29 +107,81 @@
     .logo {
       width: 39px;
       height: 39px;
-      display: grid;
-      place-items: center;
       border: 1px solid var(--purple);
       border-radius: 12px;
+      display: grid;
+      place-items: center;
       color: var(--purple);
       font-size: 22px;
+      font-weight: 800;
     }
 
-    .brand-name { font-size: 15px; }
+    .brand span:last-child { font-size: 15px; }
 
-    .nav-back {
-      font-size: 13px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
       color: var(--muted);
-      transition: color .2s;
+      font-size: 13px;
     }
 
-    .nav-back:hover { color: var(--purple); }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-contact {
+      color: var(--white) !important;
+      border: 1px solid var(--purple);
+      border-radius: 8px;
+      padding: 9px 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--white);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+
+    .menu-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .menu-toggle:focus-visible,
+    .nav-links a:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 4px;
+    }
 
     .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
       position: relative;
-      padding: 105px 0 90px;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
     }
 
     .hero::before {
@@ -110,14 +190,18 @@
       width: 430px;
       height: 430px;
       right: -100px;
-      top: 20px;
-      background: rgba(152,114,232,.13);
+      top: 70px;
+      background: rgba(152,114,232,.12);
       filter: blur(110px);
       border-radius: 50%;
       pointer-events: none;
     }
 
-    .hero-content { max-width: 800px; position: relative; }
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      padding: 100px 0;
+    }
 
     .eyebrow {
       color: var(--purple);
@@ -125,295 +209,330 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     h1, h2, h3 {
       font-family: 'Poppins', sans-serif;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     h1 {
-      font-size: clamp(39px, 7vw, 70px);
-      letter-spacing: -2.5px;
-      margin-bottom: 22px;
+      font-size: clamp(43px, 8vw, 82px);
+      letter-spacing: -3px;
+      max-width: 850px;
     }
 
     h1 span { color: var(--purple); }
 
     .hero-description {
-      max-width: 650px;
       color: var(--muted);
-      font-size: 15px;
-    }
-
-    .hero-quote {
-      margin-top: 38px;
-      padding-left: 20px;
-      border-left: 2px solid var(--purple);
-      color: var(--white);
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(17px, 3vw, 23px);
-      line-height: 1.55;
-    }
-
-    section { padding: 82px 0; }
-
-    .section-label {
-      color: var(--purple);
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-
-    .section-title {
-      font-size: clamp(27px, 4.5vw, 39px);
-      letter-spacing: -1px;
-      margin-bottom: 20px;
-    }
-
-    .section-copy {
-      max-width: 780px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .section-copy p + p { margin-top: 16px; }
-
-    .intro-section {
-      background: linear-gradient(180deg, #0D0C12, var(--bg));
-    }
-
-    .statement {
-      margin-top: 32px;
-      padding: 30px;
-      border: 1px solid rgba(152,114,232,.2);
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(152,114,232,.1), var(--surface));
-      color: var(--white);
-      font-family: 'Poppins', sans-serif;
-      font-size: 17px;
-    }
-
-    .vision-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 35px;
-    }
-
-    .info-card {
-      padding: 30px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-
-    .card-number {
-      display: inline-block;
-      color: var(--purple);
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .info-card h3 {
-      font-size: 20px;
-      margin-bottom: 13px;
-    }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .ai-section {
-      background: #0E0D13;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ai-panel {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 35px;
-      align-items: center;
-      padding: 38px;
-      border: 1px solid rgba(152,114,232,.22);
-      border-radius: 20px;
-      background:
-        radial-gradient(circle at 15% 50%, rgba(152,114,232,.16), transparent 50%),
-        var(--surface);
-    }
-
-    .ai-symbol {
-      width: 160px;
-      height: 160px;
-      margin: auto;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(152,114,232,.35);
-      border-radius: 50%;
-      color: var(--purple);
-      font-family: 'Poppins', sans-serif;
-      font-size: 45px;
-      font-weight: 800;
-      box-shadow: 0 0 65px rgba(152,114,232,.1);
-    }
-
-    .ai-panel h2 {
-      font-size: clamp(25px, 4vw, 35px);
-      margin-bottom: 17px;
-    }
-
-    .ai-panel p { color: var(--muted); font-size: 14px; }
-    .ai-panel p + p { margin-top: 14px; }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 35px;
-    }
-
-    .pillar {
-      padding: 27px 22px;
-      border-radius: 15px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .pillar-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      color: var(--purple);
-      background: rgba(152,114,232,.12);
-      border-radius: 12px;
-      margin-bottom: 20px;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-    }
-
-    .pillar h3 { font-size: 16px; margin-bottom: 10px; }
-    .pillar p { color: var(--muted); font-size: 12px; }
-
-    .audience-section {
-      background: #0E0D13;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .audience-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .audience-item {
-      padding: 17px 18px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      color: var(--white);
-      font-size: 13px;
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      margin-top: 32px;
-    }
-
-    .value-item {
-      padding: 23px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-
-    .value-item h3 { font-size: 16px; margin-bottom: 8px; }
-    .value-item p { color: var(--muted); font-size: 12px; }
-
-    .philosophy-panel {
-      padding: 42px;
-      border: 1px solid rgba(152,114,232,.25);
-      border-radius: 20px;
-      background: linear-gradient(130deg, #20192E, #111016);
-    }
-
-    .philosophy-panel h2 {
-      font-size: clamp(27px, 4vw, 39px);
-      margin-bottom: 18px;
-    }
-
-    .philosophy-panel p { color: var(--muted); font-size: 14px; }
-
-    .closing {
-      text-align: center;
-      padding: 85px 0;
-    }
-
-    .closing h2 {
-      font-size: clamp(29px, 5vw, 43px);
-      margin-bottom: 15px;
-    }
-
-    .closing p {
       max-width: 570px;
-      color: var(--muted);
-      margin: 0 auto 27px;
-      font-size: 14px;
+      margin: 25px 0 34px;
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
     }
 
     .button {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       padding: 13px 21px;
       border-radius: 9px;
-      background: var(--purple);
-      color: #100C19;
       font-size: 13px;
       font-weight: 700;
-      transition: .2s;
+      transition: .25s ease;
     }
 
-    .button:hover { transform: translateY(-3px); }
+    .button-primary {
+      background: var(--purple);
+      color: #100C19;
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(152,114,232,.2);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+
+    .button-secondary:hover { border-color: var(--purple); }
+
+    section { padding: 100px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 45px);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+      font-size: 14px;
+    }
+
+    .about-panel {
+      background: linear-gradient(145deg, var(--surface-light), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 35px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about-panel .big-e {
+      color: var(--purple);
+      font-family: 'Poppins', sans-serif;
+      font-size: 100px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .about-panel p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      transition: opacity .2s ease;
+    }
+
+    .text-link:hover { opacity: .75; }
+
+    .services {
+      background: #0E0D13;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card,
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+      transition: .25s ease;
+    }
+
+    .service-card:hover,
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(152,114,232,.55);
+    }
+
+    .service-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      background: rgba(152,114,232,.12);
+      color: var(--purple);
+      border-radius: 12px;
+      font-size: 20px;
+      margin-bottom: 24px;
+    }
+
+    .service-card h3,
+    .product-card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p,
+    .product-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .product-label {
+      color: var(--purple);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .product-card p { margin-bottom: 22px; }
+
+    .product-link {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    .contact-panel {
+      background: linear-gradient(130deg, #20192E, #111016);
+      border: 1px solid rgba(152,114,232,.25);
+      border-radius: 20px;
+      padding: 55px;
+      text-align: center;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 25px;
+      font-size: 14px;
+    }
+
+    .contact-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 18px;
+    }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 27px 0;
+      padding: 28px 0;
     }
 
     .footer-content {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 15px;
       flex-wrap: wrap;
     }
 
-    footer p { color: var(--muted); font-size: 11px; }
-    footer strong { color: var(--purple); font-weight: 600; }
+    footer p {
+      color: var(--muted);
+      font-size: 11px;
+    }
 
-    @media (max-width: 700px) {
-      .hero { padding: 78px 0 70px; }
-      section { padding: 65px 0; }
-      .vision-grid, .pillars-grid, .audience-list, .values-grid, .ai-panel {
+    footer strong {
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+      nav { min-height: 68px; }
+
+      .menu-toggle { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        background: rgba(23,21,31,.98);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 18px 45px rgba(0,0,0,.35);
+        font-size: 13px;
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        animation: menuDrop .2s ease both;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 13px;
+        border-radius: 8px;
+      }
+
+      .nav-links a:hover { background: rgba(152,114,232,.1); }
+
+      .nav-links .nav-contact {
+        text-align: center;
+        margin-top: 4px;
+      }
+
+      @keyframes menuDrop {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .hero { min-height: 590px; }
+      .hero-content { padding: 85px 0; }
+      h1 { letter-spacing: -2px; }
+      section { padding: 75px 0; }
+
+      .about-grid,
+      .service-grid,
+      .product-grid {
         grid-template-columns: 1fr;
       }
-      .ai-panel { padding: 28px 22px; }
-      .ai-symbol { width: 125px; height: 125px; font-size: 36px; }
-      .philosophy-panel { padding: 30px 23px; }
+
+      .about-grid { gap: 25px; }
+      .contact-panel { padding: 38px 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -421,144 +540,104 @@
 <body>
   <header>
     <nav class="container">
-      <a href="index.html" class="brand" aria-label="EDDI DIGITAL home">
+      <a href="index.html#home" class="brand" aria-label="EDDI DIGITAL home">
         <span class="logo">E</span>
-        <span class="brand-name">EDDI DIGITAL</span>
+        <span>EDDI DIGITAL</span>
       </a>
-      <a href="index.html" class="nav-back">← Back to homepage</a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="site-menu">
+        <a href="about.html">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#contact" class="nav-contact">Contact</a>
+      </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-content">
-        <p class="eyebrow">Discover EDDI DIGITAL</p>
-        <h1>More than technology.<br><span>A direction for tomorrow.</span></h1>
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Independent technology brand</p>
+        <h1>Technology,<br><span>made useful.</span></h1>
         <p class="hero-description">
-          We are an emerging technology brand exploring how creativity,
-          software and artificial intelligence can work alongside humanity
-          to make everyday life better.
+          We explore applications, websites and software solutions
+          designed to make everyday tasks simpler, smarter and more useful.
         </p>
-        <div class="hero-quote">
-          "We don't just see what AI can do today.
-          We see what humanity and AI could achieve together tomorrow."
+
+        <div class="actions">
+          <a href="#services" class="button button-primary">Explore what we do</a>
+          <a href="about.html" class="button button-secondary">Discover EDDI DIGITAL</a>
         </div>
       </div>
     </section>
 
-    <section class="intro-section">
+    <section id="about">
       <div class="container">
-        <p class="section-label">01 / Who we are</p>
-        <h2 class="section-title">An idea growing into a technology brand.</h2>
-        <div class="section-copy">
-          <p>
-            EDDI DIGITAL is an emerging technology brand built around
-            useful digital solutions, practical innovation and the belief
-            that technology should serve people.
-          </p>
-          <p>
-            We explore the development of websites, applications and
-            software concepts while looking towards the possibilities
-            created by artificial intelligence and intelligent systems.
-          </p>
-          <p>
-            We are still learning, developing and evolving. Our ambition
-            is not to claim that we have already built the future, but
-            to contribute to shaping it through consistent learning,
-            experimentation and meaningful work.
-          </p>
-        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <div class="section-heading">
+              <p class="eyebrow">About us</p>
+              <h2>Built around useful technology.</h2>
+            </div>
 
-        <div class="statement">
-          Technology is most valuable when it turns ideas into useful
-          experiences and helps people do more with what they have.
-        </div>
-      </div>
-    </section>
+            <p>
+              EDDI DIGITAL is an emerging technology brand focused on
+              useful digital solutions, practical innovation and the
+              possibilities of artificial intelligence.
+            </p>
 
-    <section>
-      <div class="container">
-        <p class="section-label">02 / Our direction</p>
-        <h2 class="section-title">Vision and mission.</h2>
-        <div class="vision-grid">
-          <article class="info-card">
-            <span class="card-number">OUR VISION</span>
-            <h3>A future where technology works alongside humanity.</h3>
             <p>
-              We envision a world where digital technology and artificial
-              intelligence support human potential, improve everyday
-              experiences and open new possibilities for individuals,
-              businesses and communities.
+              We combine technology, creativity and practical problem-solving
+              to explore digital experiences that make everyday tasks easier.
             </p>
-          </article>
 
-          <article class="info-card">
-            <span class="card-number">OUR MISSION</span>
-            <h3>Turn useful ideas into practical digital solutions.</h3>
             <p>
-              Our mission is to combine technology, creativity,
-              continuous learning and practical problem-solving to
-              explore and develop digital experiences that address
-              real needs.
+              Our goal is simple: make technology accessible, practical
+              and genuinely useful.
             </p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="ai-section">
-      <div class="container">
-        <div class="ai-panel">
-          <div class="ai-symbol">AI</div>
-          <div>
-            <p class="section-label">03 / Looking ahead</p>
-            <h2>Humanity and AI, building a better tomorrow.</h2>
-            <p>
-              Artificial intelligence is becoming an important part
-              of the world's technological future. We believe its
-              greatest potential lies not simply in what machines can
-              do, but in how people can use these capabilities to
-              solve problems and create new opportunities.
-            </p>
-            <p>
-              EDDI DIGITAL aims to explore this changing landscape
-              through learning, experimentation and the development
-              of useful ideas involving AI, automation and intelligent
-              software.
-            </p>
-            <p>
-              Our interest is in responsible, practical innovation:
-              technology that supports human ability rather than
-              treating people as an afterthought.
-            </p>
+            <a href="about.html" class="text-link">Read our full story →</a>
+          </div>
+
+          <div class="about-panel">
+            <div class="big-e">E.</div>
+            <p>Ideas into digital experiences. Solutions into reality.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="services" id="services">
       <div class="container">
-        <p class="section-label">04 / What we do</p>
-        <h2 class="section-title">Our areas of exploration.</h2>
-        <div class="section-copy">
-          <p>
-            Our work is centred on creating and exploring digital
-            solutions. These are the areas guiding our development:
-          </p>
+        <div class="section-heading">
+          <p class="eyebrow">What we do</p>
+          <h2>Digital solutions that serve a purpose.</h2>
+          <p>Practical technology for individuals, businesses and organisations.</p>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar">
-            <div class="pillar-mark">01</div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
             <h3>Website Development</h3>
             <p>
-              Building responsive websites and online experiences
-              that communicate ideas and establish digital presence.
+              Modern, responsive websites and landing pages that help
+              brands establish their digital presence.
             </p>
           </article>
 
-          <article class="pillar">
-            <div class="pillar-mark">02</div>
+          <article class="service-card">
+            <div class="service-icon">▤</div>
             <h3>Application Development</h3>
             <p>
               Exploring mobile and web applications designed
@@ -566,172 +645,72 @@
             </p>
           </article>
 
-          <article class="pillar">
-            <div class="pillar-mark">03</div>
+          <article class="service-card">
+            <div class="service-icon">◈</div>
             <h3>Business Software</h3>
             <p>
-              Developing software concepts and tools that can
-              simplify organisation and everyday workflows.
+              Software concepts and tools designed to help
+              businesses organise everyday operations.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="ai-section">
+    <section id="products">
       <div class="container">
-        <p class="section-label">05 / Future pillars</p>
-        <h2 class="section-title">Where the brand aims to grow.</h2>
-        <div class="section-copy">
-          <p>
-            Our longer-term direction is organised around three
-            developing areas. They represent ambitions and future
-            areas of work, not claims that every product is already available.
-          </p>
+        <div class="section-heading">
+          <p class="eyebrow">Our ecosystem</p>
+          <h2>Products built with purpose.</h2>
+          <p>Our growing collection of digital products and future ideas.</p>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar">
-            <div class="pillar-mark">AI</div>
+        <div class="product-grid">
+          <article class="product-card">
+            <span class="product-label">Business tools</span>
+            <h3>EDDI BUSINESS TOOLS</h3>
+            <p>
+              A planned collection of practical digital tools
+              for small businesses and everyday workflows.
+            </p>
+            <span class="product-link">Coming later</span>
+          </article>
+
+          <article class="product-card">
+            <span class="product-label">Artificial intelligence</span>
             <h3>EDDI AI</h3>
             <p>
-              Exploring artificial intelligence, useful intelligent
-              tools, automation and human-centred AI experiences.
+              A future direction exploring useful AI-powered
+              tools, automation and intelligent experiences.
             </p>
-          </article>
-
-          <article class="pillar">
-            <div class="pillar-mark">S</div>
-            <h3>EDDI SOFTWARE</h3>
-            <p>
-              A direction focused on applications, software products
-              and digital systems that solve practical problems.
-            </p>
-          </article>
-
-          <article class="pillar">
-            <div class="pillar-mark">I</div>
-            <h3>EDDI INNOVATION</h3>
-            <p>
-              A space for experimentation, new ideas and exploring
-              what useful technology could become.
-            </p>
+            <span class="product-link">Coming later</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="audience-section">
+    <section id="contact">
       <div class="container">
-        <p class="section-label">06 / Who we build for</p>
-        <h2 class="section-title">Technology should reach people.</h2>
-        <div class="section-copy">
+        <div class="contact-panel">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Have an idea worth building?</h2>
           <p>
-            We want our work and future solutions to be relevant
-            to people and organisations with different needs.
-            Our intended audience includes:
+            We're interested in practical ideas, digital projects
+            and opportunities to create useful technology.
+          </p>
+
+          <a
+            href="https://wa.me/2348148916604"
+            class="button button-primary"
+            target="_blank"
+            rel="noopener noreferrer">
+            Contact us on WhatsApp
+          </a>
+
+          <p class="contact-note">
+            Reach EDDI DIGITAL directly on WhatsApp.
           </p>
         </div>
-
-        <div class="audience-list">
-          <div class="audience-item">Individuals</div>
-          <div class="audience-item">Students</div>
-          <div class="audience-item">Educational institutions</div>
-          <div class="audience-item">Small businesses</div>
-          <div class="audience-item">Growing organisations</div>
-          <div class="audience-item">Future technology users</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <p class="section-label">07 / What guides us</p>
-        <h2 class="section-title">Our core values.</h2>
-
-        <div class="values-grid">
-          <article class="value-item">
-            <h3>Innovation</h3>
-            <p>
-              Remaining curious, exploring possibilities and
-              finding better ways to approach challenges.
-            </p>
-          </article>
-
-          <article class="value-item">
-            <h3>Human-centred technology</h3>
-            <p>
-              Keeping people, their needs and their experiences
-              at the centre of what we create.
-            </p>
-          </article>
-
-          <article class="value-item">
-            <h3>Practicality</h3>
-            <p>
-              Valuing solutions that serve a real purpose
-              over technology that exists only to impress.
-            </p>
-          </article>
-
-          <article class="value-item">
-            <h3>Creativity</h3>
-            <p>
-              Giving ideas room to grow and approaching
-              problems with imagination and fresh thinking.
-            </p>
-          </article>
-
-          <article class="value-item">
-            <h3>Continuous evolution</h3>
-            <p>
-              Learning, improving and adapting as technology
-              and the needs of people change.
-            </p>
-          </article>
-
-          <article class="value-item">
-            <h3>Responsible progress</h3>
-            <p>
-              Exploring new capabilities thoughtfully and
-              considering how technology affects people.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="ai-section">
-      <div class="container">
-        <div class="philosophy-panel">
-          <p class="section-label">08 / Our philosophy</p>
-          <h2>Technology should do more than exist. It should make a difference.</h2>
-          <p>
-            We believe that the value of technology is not measured
-            only by how advanced it appears. Its value is also found
-            in the problems it helps solve, the time it saves, the
-            opportunities it creates and the people it supports.
-          </p>
-          <br>
-          <p>
-            That belief shapes the way we approach our ideas:
-            start with a purpose, understand the problem, explore
-            what is possible and work towards something useful.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="container">
-        <p class="eyebrow">The EDDI DIGITAL direction</p>
-        <h2>We are building towards tomorrow.</h2>
-        <p>
-          The journey is ongoing. Every idea, lesson and project
-          is part of a larger direction: making technology more
-          useful for humanity.
-        </p>
-        <a href="index.html" class="button">Return to homepage</a>
       </div>
     </section>
   </main>
@@ -745,6 +724,39 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
+
+    function closeMenu() {
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      siteMenu.classList.remove("is-open");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation menu" : "Close navigation menu"
+      );
+
+      siteMenu.classList.toggle("is-open", !isOpen);
+    });
+
+    siteMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) closeMenu();
+    });
   </script>
 </body>
 </html>
