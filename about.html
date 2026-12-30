@@ -353,6 +353,34 @@
       background: #c4b5fd;
     }
 
+    /* Contact section */
+
+    .contact-cta {
+      padding: 65px 22px;
+      margin: 20px auto 75px;
+      max-width: 1120px;
+      width: 90%;
+      text-align: center;
+      border: 1px solid rgba(167,139,250,.2);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(139,92,246,.12), rgba(16,16,23,.9));
+    }
+
+    .contact-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 15px;
+    }
+
+    .contact-cta p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 25px;
+    }
+
+    .contact-cta .button {
+      margin-top: 5px;
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -386,6 +414,11 @@
       .statement {
         padding: 45px 22px;
       }
+
+      .contact-cta {
+        padding: 45px 22px;
+        margin-bottom: 55px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -411,6 +444,7 @@
 
   <main>
 
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <span class="eyebrow">Discover EDDI DIGITAL</span>
@@ -422,6 +456,7 @@
       </div>
     </section>
 
+    <!-- Who We Are -->
     <section>
       <div class="container">
         <div class="section-heading">
@@ -449,6 +484,7 @@
       </div>
     </section>
 
+    <!-- Vision and Mission -->
     <section>
       <div class="container">
         <div class="two-column">
@@ -475,6 +511,7 @@
       </div>
     </section>
 
+    <!-- Our Perspective -->
     <section>
       <div class="container">
         <div class="statement">
@@ -494,6 +531,7 @@
       </div>
     </section>
 
+    <!-- Our Direction -->
     <section>
       <div class="container">
         <div class="section-heading">
@@ -541,6 +579,7 @@
       </div>
     </section>
 
+    <!-- Future Pillars -->
     <section>
       <div class="container">
         <div class="section-heading">
@@ -580,6 +619,7 @@
       </div>
     </section>
 
+    <!-- Who We Build For -->
     <section>
       <div class="container">
         <div class="section-heading">
@@ -627,6 +667,7 @@
       </div>
     </section>
 
+    <!-- Our Values -->
     <section>
       <div class="container">
         <div class="section-heading">
@@ -650,6 +691,7 @@
       </div>
     </section>
 
+    <!-- Our Philosophy -->
     <section>
       <div class="container">
         <div class="section-heading">
@@ -676,6 +718,7 @@
       </div>
     </section>
 
+    <!-- Closing -->
     <section class="closing">
       <div class="container">
         <span class="eyebrow">The Journey Ahead</span>
@@ -688,8 +731,28 @@
       </div>
     </section>
 
+    <!-- Contact -->
+    <section class="contact-cta">
+      <span class="eyebrow">GET IN TOUCH</span>
+      <h2>Let's start a conversation.</h2>
+      <p>
+        Have a question, an idea or an opportunity to discuss?
+        We'd be happy to hear from you.
+      </p>
+
+      <a
+        href="https://wa.me/2348148916604?text=Hello%2C%20EDDI%20DIGITAL.%20I'd%20like%20to%20connect."
+        class="button"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Connect with EDDI DIGITAL
+      </a>
+    </section>
+
   </main>
 
+  <!-- Footer -->
   <footer>
     <div class="container">
       <p>© <span id="year"></span> EDDI DIGITAL. All rights reserved.</p>
