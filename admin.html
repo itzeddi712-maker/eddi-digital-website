@@ -204,11 +204,26 @@
 
     const SUPABASE_URL = "https://bpihuuuwnoawcqhjvsqc.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_r8zQxBPSo8MRtQEIUMQC9A_kzygqnO1";
-    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: "implicit"
+      }
+    });
 
     const $ = (id) => document.getElementById(id);
     const authView = $("authView");
     const dashboardView = $("dashboardView");
+    const initialUrl = new URL(window.location.href);
+    const initialHash = new URLSearchParams(initialUrl.hash.replace(/^#/, ""));
+    // A password-reset callback must take priority over any older saved login.
+    let recoveryMode = initialHash.get("type") === "recovery"
+      || initialUrl.searchParams.get("type") === "recovery"
+      || initialUrl.searchParams.has("code")
+      || initialHash.has("access_token");
+    let recoverySessionReady = false;
     let currentUser = null;
     let appsCache = [];
     let announcementsCache = [];
@@ -241,7 +256,14 @@
     }
 
     async function handleSession(session) {
-      if (!session?.user) { currentUser = null; showAuth(); return; }
+      // Never let an older persisted login bypass an active password recovery.
+      if (recoveryMode) return;
+      if (!session?.user) {
+        currentUser = null;
+        showAuth();
+        showAuthPanel("loginPanel");
+        return;
+      }
       try {
         await verifyAdmin(session.user);
         currentUser = session.user;
@@ -251,6 +273,7 @@
         await supabase.auth.signOut();
         currentUser = null;
         showAuth();
+        showAuthPanel("loginPanel");
         authNotice(error.message || "Administrator access could not be verified.", "error");
       }
     }
@@ -292,8 +315,9 @@
       btn.textContent = "Sending…";
       authNotice("");
       try {
+        const redirectUrl = new URL(window.location.pathname, window.location.origin).toString();
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + window.location.pathname
+          redirectTo: redirectUrl
         });
         if (error) throw error;
         authNotice("If the account is eligible, a password-reset link has been sent. Check your inbox.", "success");
@@ -322,12 +346,22 @@
       btn.textContent = "Saving…";
       authNotice("");
       try {
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!session?.user) {
+          throw new Error("This password-reset link is no longer valid. Request a fresh reset link and open the newest email.");
+        }
         const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
         $("password").value = "";
         $("newPassword").value = "";
         $("confirmPassword").value = "";
+        recoveryMode = false;
+        recoverySessionReady = false;
+        window.history.replaceState({}, document.title, window.location.pathname);
         await supabase.auth.signOut();
+        currentUser = null;
+        showAuth();
         showAuthPanel("loginPanel");
         authNotice("Password updated. Sign in with your new password.", "success");
       } catch (error) {
@@ -339,9 +373,13 @@
     });
 
     $("signOutBtn").addEventListener("click", async () => {
+      recoveryMode = false;
+      recoverySessionReady = false;
       await supabase.auth.signOut();
       currentUser = null;
+      window.history.replaceState({}, document.title, window.location.pathname);
       showAuth();
+      showAuthPanel("loginPanel");
       authNotice("You have signed out.", "success");
     });
 
@@ -476,17 +514,60 @@
       $("statAnnouncements").textContent=announcementsCache.filter(a=>a.is_published).length;
     }
 
-    supabase.auth.onAuthStateChange((event, session) => {
+    // Register the listener before reading the stored session so recovery
+    // callbacks are not lost during page initialisation.
+    const { data: { subscription: authSubscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
+        recoveryMode = true;
+        recoverySessionReady = !!session?.user;
+        currentUser = null;
+        showAuth();
+        showAuthPanel("resetPanel");
+        authNotice(
+          recoverySessionReady
+            ? "Set a new password to finish account recovery."
+            : "The reset link did not create a valid session. Request a fresh reset link and open the newest email.",
+          recoverySessionReady ? "success" : "error"
+        );
+        return;
+      }
+
+      if (recoveryMode) {
+        // Ignore stale SIGNED_IN/session events while the reset callback is active.
+        if (event === "SIGNED_OUT") {
+          recoverySessionReady = false;
+        }
+        return;
+      }
+
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        showAuth();
+        showAuthPanel("loginPanel");
+        return;
+      }
+
+      setTimeout(() => handleSession(session), 0);
+    });
+
+    const { data: { session }, error: initialSessionError } = await supabase.auth.getSession();
+    if (recoveryMode) {
+      if (session?.user) {
+        recoverySessionReady = true;
         showAuth();
         showAuthPanel("resetPanel");
         authNotice("Set a new password to finish account recovery.", "success");
-        return;
+      } else {
+        showAuth();
+        showAuthPanel("loginPanel");
+        authNotice(
+          initialSessionError?.message || "This reset link could not be verified. Request a fresh reset link and open the newest email.",
+          "error"
+        );
       }
-      setTimeout(() => handleSession(session), 0);
-    });
-    const {data:{session}} = await supabase.auth.getSession();
-    await handleSession(session);
+    } else {
+      await handleSession(session);
+    }
   </script>
 </body>
 </html>
