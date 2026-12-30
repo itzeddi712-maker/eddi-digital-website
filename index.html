@@ -1,24 +1,43 @@
+
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#09090D" id="theme-color-meta">
+  <meta name="theme-color" content="#09090D">
   <meta name="google-site-verification" content="mbAFBZ-cjfhgJ0pNfTfG7grYRY2FgIFkfCY6Uh--rD0">
 
-  <title>About — EDDI DIGITAL</title>
-  <meta name="description" content="Learn about EDDI DIGITAL — an independent technology brand building useful digital solutions through software development and artificial intelligence.">
+  <title>EDDI DIGITAL | Website Development, Apps & Software</title>
+  <meta name="description" content="EDDI DIGITAL explores modern websites, applications and practical software solutions. Discover technology designed to make everyday tasks easier.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://eddi-digital-website.vercel.app/about.html">
+  <meta name="author" content="EDDI DIGITAL">
+  <link rel="canonical" href="https://eddi-digital-website.vercel.app/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="About — EDDI DIGITAL">
-  <meta property="og:description" content="An independent technology brand focused on useful digital solutions.">
-  <meta property="og:url" content="https://eddi-digital-website.vercel.app/about.html">
+  <meta property="og:title" content="EDDI DIGITAL — Technology, made useful.">
+  <meta property="og:description" content="We explore modern websites, applications and practical software solutions designed to make everyday tasks easier.">
+  <meta property="og:url" content="https://eddi-digital-website.vercel.app/">
   <meta property="og:site_name" content="EDDI DIGITAL">
+  <meta property="og:image" content="https://eddi-digital-website.vercel.app/EDDI%20DIGITAL_%20Futuristic%20Tech%20Branding.png">
+  <meta property="og:image:alt" content="EDDI DIGITAL — Technology, made useful.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EDDI DIGITAL — Technology, made useful.">
+  <meta name="twitter:description" content="Modern websites, applications and useful software solutions.">
+  <meta name="twitter:image" content="https://eddi-digital-website.vercel.app/EDDI%20DIGITAL_%20Futuristic%20Tech%20Branding.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%2309090D'/%3E%3Crect x='2' y='2' width='96' height='96' rx='21' fill='none' stroke='%239872E8' stroke-width='2'/%3E%3Cpath d='M69 25H31V75H69V65H43V55H64V45H43V35H69Z' fill='%239872E8'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "EDDI DIGITAL",
+    "url": "https://eddi-digital-website.vercel.app/",
+    "description": "EDDI DIGITAL explores websites, applications and practical software solutions.",
+    "slogan": "Technology, made useful."
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,34 +46,24 @@
   <style>
     :root {
       --bg: #09090D;
-      --bg-alt: #0E0D13;
       --surface: #17151F;
       --surface-light: #201C2B;
       --purple: #9872E8;
-      --purple-soft: rgba(152,114,232,.12);
       --white: #F3F1F8;
       --muted: #A6A1B2;
       --border: rgba(255,255,255,.09);
-      --header-bg: rgba(9,9,13,.88);
-      --btn-primary-text: #100C19;
     }
 
-    html[data-theme="light"] {
-      --bg: #FAFAFC;
-      --bg-alt: #F2F1F7;
-      --surface: #FFFFFF;
-      --surface-light: #F5F3FA;
-      --purple: #6B45D1;
-      --purple-soft: rgba(107,69,209,.10);
-      --white: #15121F;
-      --muted: #5B5670;
-      --border: rgba(20,18,31,.10);
-      --header-bg: rgba(250,250,252,.88);
-      --btn-primary-text: #FFFFFF;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
     body {
       background: var(--bg);
@@ -62,18 +71,27 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.7;
       overflow-x: hidden;
-      transition: background-color .3s ease, color .3s ease;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    .container { width: min(900px, 90%); margin: auto; }
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
 
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--header-bg);
+      background: rgba(9,9,13,.88);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
@@ -84,6 +102,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      position: relative;
     }
 
     .brand {
@@ -107,17 +126,101 @@
       font-weight: 800;
     }
 
-    .brand span:last-child { font-size: 15px; }
+    .brand span:last-child {
+      font-size: 15px;
+    }
 
-    .back-link {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .nav-links a {
       transition: color .2s ease;
     }
 
-    .back-link:hover { color: var(--purple); }
+    .nav-links a:hover {
+      color: var(--white);
+    }
 
-    main { padding: 90px 0 60px; }
+    .nav-contact {
+      color: var(--white) !important;
+      border: 1px solid var(--purple);
+      border-radius: 8px;
+      padding: 9px 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--white);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .menu-toggle:focus-visible,
+    .nav-links a:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -100px;
+      top: 70px;
+      background: rgba(152,114,232,.12);
+      filter: blur(110px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      padding: 100px 0;
+    }
 
     .eyebrow {
       color: var(--purple);
@@ -125,17 +228,7 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       font-weight: 700;
-      margin-bottom: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 24px;
-      height: 1px;
-      background: var(--purple);
+      margin-bottom: 24px;
     }
 
     h1, h2, h3 {
@@ -144,84 +237,339 @@
     }
 
     h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      letter-spacing: -2px;
-      margin-bottom: 18px;
+      font-size: clamp(43px, 8vw, 82px);
+      letter-spacing: -3px;
+      max-width: 850px;
     }
 
-    h1 span { color: var(--purple); }
-
-    h2 {
-      font-size: clamp(22px, 4vw, 30px);
-      letter-spacing: -1px;
-      margin: 45px 0 14px;
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 16px;
-    }
-
-    .lead {
-      font-size: 17px;
-      color: var(--white);
-      opacity: .9;
-    }
-
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin: 30px 0;
-    }
-
-    .pillar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      transition: border-color .25s ease;
-    }
-
-    .pillar:hover { border-color: rgba(152,114,232,.5); }
-
-    .pillar h3 {
-      font-size: 13px;
+    h1 span {
       color: var(--purple);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
     }
 
-    .pillar p { font-size: 13px; margin: 0; }
+    .hero-description {
+      color: var(--muted);
+      max-width: 570px;
+      margin: 25px 0 34px;
+      font-size: 16px;
+    }
 
-    .back-cta {
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 13px 21px;
       border-radius: 9px;
-      background: var(--purple);
-      color: var(--btn-primary-text);
       font-size: 13px;
       font-weight: 700;
-      margin-top: 30px;
       transition: .25s ease;
     }
 
-    .back-cta:hover {
+    .button-primary {
+      background: var(--purple);
+      color: #100C19;
+    }
+
+    .button-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(152,114,232,.25);
+      box-shadow: 0 10px 30px rgba(152,114,232,.2);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--purple);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 45px);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+      font-size: 14px;
+    }
+
+    .about-panel {
+      background: linear-gradient(145deg, var(--surface-light), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 35px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about-panel .big-e {
+      color: var(--purple);
+      font-family: 'Poppins', sans-serif;
+      font-size: 100px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .about-panel p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      transition: opacity .2s ease;
+    }
+
+    .text-link:hover {
+      opacity: .75;
+    }
+
+    .services {
+      background: #0E0D13;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card,
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+      transition: .25s ease;
+    }
+
+    .service-card:hover,
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(152,114,232,.55);
+    }
+
+    .service-icon {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      color: #C7B0FF;
+      background: linear-gradient(145deg, rgba(152,114,232,.22), rgba(83,57,133,.09));
+      border: 1px solid rgba(183,151,255,.3);
+      border-radius: 15px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 18px rgba(100,65,170,.12);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .service-icon svg {
+      width: 27px;
+      height: 27px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px rgba(152,114,232,.25));
+    }
+
+    .service-card:hover .service-icon {
+      transform: translateY(-3px);
+      border-color: rgba(183,151,255,.7);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 8px 24px rgba(100,65,170,.2);
+    }
+
+    .service-card h3,
+    .product-card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p,
+    .product-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .product-label {
+      color: var(--purple);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .product-card p {
+      margin-bottom: 22px;
+    }
+
+    .product-link {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    /* Application downloads */
+
+    .downloads-heading {
+      margin-top: 80px;
+    }
+
+    .app-download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .app-download-card {
+      background: linear-gradient(145deg, var(--surface-light), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 260px;
+      transition: .25s ease;
+    }
+
+    .app-download-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(152,114,232,.55);
+    }
+
+    .app-download-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .app-download-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .app-download-meta {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
+
+    .app-download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 9px;
+      background: var(--purple);
+      color: #100C19;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: .2s ease;
+    }
+
+    .app-download-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(152,114,232,.2);
+    }
+
+    .download-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-panel {
+      background: linear-gradient(130deg, #20192E, #111016);
+      border: 1px solid rgba(152,114,232,.25);
+      border-radius: 20px;
+      padding: 55px;
+      text-align: center;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 25px;
+      font-size: 14px;
+    }
+
+    .contact-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 18px;
     }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
-      margin-top: 50px;
     }
 
-    .footer-bottom {
+    .footer-content {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -229,22 +577,125 @@
       flex-wrap: wrap;
     }
 
-    footer p { color: var(--muted); font-size: 11px; }
-    footer strong { color: var(--purple); font-weight: 600; }
+    footer p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer strong {
+      color: var(--purple);
+      font-weight: 600;
+    }
 
     @media (max-width: 760px) {
-      nav { min-height: 68px; }
-      .pillars { grid-template-columns: 1fr; }
+      nav {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        background: rgba(23,21,31,.98);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 18px 45px rgba(0,0,0,.35);
+        font-size: 13px;
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        animation: menuDrop .2s ease both;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 13px;
+        border-radius: 8px;
+      }
+
+      .nav-links a:hover {
+        background: rgba(152,114,232,.1);
+      }
+
+      .nav-links .nav-contact {
+        text-align: center;
+        margin-top: 4px;
+      }
+
+      @keyframes menuDrop {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero {
+        min-height: 590px;
+      }
+
+      .hero-content {
+        padding: 85px 0;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .about-grid,
+      .service-grid,
+      .product-grid,
+      .app-download-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        gap: 25px;
+      }
+
+      .downloads-heading {
+        margin-top: 60px;
+      }
+
+      .contact-panel {
+        padding: 38px 22px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
       }
     }
   </style>
 </head>
+
 <body>
   <header>
     <nav class="container">
@@ -252,60 +703,265 @@
         <span class="logo">E</span>
         <span>EDDI DIGITAL</span>
       </a>
-      <a href="index.html" class="back-link">← Back to home</a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="site-menu">
+        <a href="about.html">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#contact" class="nav-contact">Contact</a>
+      </div>
     </nav>
   </header>
 
   <main>
-    <div class="container">
-      <p class="eyebrow">About EDDI DIGITAL</p>
-      <h1>Technology,<br><span>made useful.</span></h1>
-      <p class="lead">Humanity and AI, building a better tomorrow.</p>
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Independent technology brand</p>
+        <h1>Technology,<br><span>made useful.</span></h1>
+        <p class="hero-description">
+          We explore applications, websites and software solutions
+          designed to make everyday tasks simpler, smarter and more useful.
+        </p>
 
-      <h2>Who we are</h2>
-      <p>
-        EDDI DIGITAL is an independent technology brand focused on creating
-        useful digital solutions through software development, artificial
-        intelligence and innovative technology.
-      </p>
-      <p>
-        Our goal is to make technology more accessible, practical and useful
-        while exploring new ways humans and AI can work together.
-      </p>
-
-      <h2>What guides us</h2>
-      <div class="pillars">
-        <div class="pillar">
-          <h3>Vision</h3>
-          <p>A future where useful technology quietly improves everyday life.</p>
-        </div>
-        <div class="pillar">
-          <h3>Mission</h3>
-          <p>Build practical digital products that solve real problems.</p>
-        </div>
-        <div class="pillar">
-          <h3>Approach</h3>
-          <p>Human-centred design combined with responsible AI.</p>
-        </div>
-        <div class="pillar">
-          <h3>Commitment</h3>
-          <p>Continuous innovation, reliability and honest communication.</p>
+        <div class="actions">
+          <a href="#services" class="button button-primary">Explore what we do</a>
+          <a href="about.html" class="button button-secondary">Discover EDDI DIGITAL</a>
         </div>
       </div>
+    </section>
 
-      <h2>Where we are today</h2>
-      <p>
-        EDDI DIGITAL is actively building and releasing Android applications
-        such as EDDI STUDY HUB and its CBT Edition. Additional products,
-        including EDDI BUSINESS TOOLS and EDDI AI, are in development.
-      </p>
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <div class="section-heading">
+              <p class="eyebrow">About us</p>
+              <h2>Built around useful technology.</h2>
+            </div>
 
-      <a href="index.html#contact" class="back-cta">Get in touch</a>
-    </div>
+            <p>
+              EDDI DIGITAL is an emerging technology brand focused on
+              useful digital solutions, practical innovation and the
+              possibilities of artificial intelligence.
+            </p>
+
+            <p>
+              We combine technology, creativity and practical problem-solving
+              to explore digital experiences that make everyday tasks easier.
+            </p>
+
+            <p>
+              Our goal is simple: make technology accessible, practical
+              and genuinely useful.
+            </p>
+
+            <a href="about.html" class="text-link">Read our full story →</a>
+          </div>
+
+          <div class="about-panel">
+            <div class="big-e">E.</div>
+            <p>Ideas into digital experiences. Solutions into reality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What we do</p>
+          <h2>Digital solutions that serve a purpose.</h2>
+          <p>Practical technology for individuals, businesses and organisations.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/>
+                <path d="M2.5 8h19"/>
+                <circle cx="5.5" cy="5.8" r=".45" fill="currentColor" stroke="none"/>
+                <circle cx="8" cy="5.8" r=".45" fill="currentColor" stroke="none"/>
+                <path d="m8 12-2.5 2 2.5 2"/>
+                <path d="m16 12 2.5 2-2.5 2"/>
+                <path d="m13.5 11.5-3 5"/>
+              </svg>
+            </div>
+
+            <h3>Website Development</h3>
+            <p>
+              Modern, responsive websites and landing pages that help
+              brands establish their digital presence.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="2.5" width="14" height="19" rx="3"/>
+                <path d="M9 6h6"/>
+                <rect x="8" y="9" width="3.5" height="3.5" rx=".8"/>
+                <rect x="12.5" y="9" width="3.5" height="3.5" rx=".8"/>
+                <rect x="8" y="13.5" width="3.5" height="3.5" rx=".8"/>
+                <rect x="12.5" y="13.5" width="3.5" height="3.5" rx=".8"/>
+                <path d="M10 19h4"/>
+              </svg>
+            </div>
+
+            <h3>Application Development</h3>
+            <p>
+              Exploring mobile and web applications designed
+              around practical needs and useful experiences.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="3" width="19" height="18" rx="2.5"/>
+                <path d="M2.5 8h19"/>
+                <path d="M6 5.5h.1M8.5 5.5h.1"/>
+                <rect x="5.5" y="11" width="5" height="6" rx="1"/>
+                <path d="M13.5 17v-3.5"/>
+                <path d="M16.5 17v-6"/>
+                <path d="M19.5 17v-4.5"/>
+                <path d="M13 19h7"/>
+              </svg>
+            </div>
+
+            <h3>Business Software</h3>
+            <p>
+              Software concepts and tools designed to help
+              businesses organise everyday operations.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Our ecosystem</p>
+          <h2>Products built with purpose.</h2>
+          <p>Our growing collection of digital products and future ideas.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <span class="product-label">Business tools</span>
+            <h3>EDDI BUSINESS TOOLS</h3>
+            <p>
+              A planned collection of practical digital tools
+              for small businesses and everyday workflows.
+            </p>
+            <span class="product-link">Coming later</span>
+          </article>
+
+          <article class="product-card">
+            <span class="product-label">Artificial intelligence</span>
+            <h3>EDDI AI</h3>
+            <p>
+              A future direction exploring useful AI-powered
+              tools, automation and intelligent experiences.
+            </p>
+            <span class="product-link">Coming later</span>
+          </article>
+        </div>
+
+        <!-- Downloads section -->
+        <div id="downloads">
+          <div class="section-heading downloads-heading">
+            <p class="eyebrow">Available to download</p>
+            <h2>Get the EDDI applications.</h2>
+            <p>
+              Explore our Android applications and download
+              the version that suits your needs.
+            </p>
+          </div>
+
+          <div class="app-download-grid">
+            <article class="app-download-card">
+              <span class="product-label">Android application</span>
+              <h3>EDDI STUDY HUB</h3>
+              <p>
+                Your digital learning companion, designed
+                to support your study experience.
+              </p>
+              <span class="app-download-meta">APK · 37.53 MB</span>
+              <a
+                class="app-download-button"
+                href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.0/EDDI.STUDY.HUB.apk"
+                download>
+                Download EDDI STUDY HUB
+              </a>
+            </article>
+
+            <article class="app-download-card">
+              <span class="product-label">Android application</span>
+              <h3>EDDI STUDY HUB — CBT Edition</h3>
+              <p>
+                A computer-based testing application
+                for practice and examinations.
+              </p>
+              <span class="app-download-meta">APK · 4.14 MB</span>
+              <a
+                class="app-download-button"
+                href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.0/EDDI.STUDY.HUB-.CBT.EDITION.apk"
+                download>
+                Download CBT Edition
+              </a>
+            </article>
+          </div>
+
+          <p class="download-note">
+            Android APK downloads. Installation may require permission
+            to install apps from your browser.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Have an idea worth building?</h2>
+          <p>
+            We're interested in practical ideas, digital projects
+            and opportunities to create useful technology.
+          </p>
+
+          <a
+            href="https://wa.me/2348148916604"
+            class="button button-primary"
+            target="_blank"
+            rel="noopener noreferrer">
+            Contact us on WhatsApp
+          </a>
+
+          <p class="contact-note">
+            Reach EDDI DIGITAL directly on WhatsApp.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container footer-bottom">
+    <div class="container footer-content">
       <p>© <span id="year"></span> EDDI DIGITAL. All rights reserved.</p>
       <p>Technology, made useful. <strong>Developed by 運命</strong></p>
     </div>
@@ -314,23 +970,38 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    /* Theme init */
-    (function () {
-      let saved = null;
-      try { saved = localStorage.getItem("eddi-theme"); } catch (e) {}
-      if (saved === "light" || saved === "dark") {
-        document.documentElement.setAttribute("data-theme", saved);
-      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    })();
-  </script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const siteMenu = document.getElementById("site-menu");
 
-  <script>
-    window.va = window.va || function () {
-      (window.vaq = window.vaq || []).push(arguments);
-    };
+    function closeMenu() {
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      siteMenu.classList.remove("is-open");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation menu" : "Close navigation menu"
+      );
+
+      siteMenu.classList.toggle("is-open", !isOpen);
+    });
+
+    siteMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) closeMenu();
+    });
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
