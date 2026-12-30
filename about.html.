@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090D">
+
+  <title>About EDDI DIGITAL | Our Vision, Mission & Philosophy</title>
+  <meta name="description" content="Discover the vision, mission, values and future direction of EDDI DIGITAL — an emerging technology brand exploring useful innovation and the possibilities of AI.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://eddi-digital-website.vercel.app/about.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About EDDI DIGITAL — Our Vision & Direction">
+  <meta property="og:description" content="Humanity and AI, building a better tomorrow. Discover what drives EDDI DIGITAL.">
+  <meta property="og:url" content="https://eddi-digital-website.vercel.app/about.html">
+  <meta property="og:image" content="https://eddi-digital-website.vercel.app/EDDI%20DIGITAL_%20Futuristic%20Tech%20Branding.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%2309090D'/%3E%3Crect x='2' y='2' width='96' height='96' rx='21' fill='none' stroke='%239872E8' stroke-width='2'/%3E%3Cpath d='M69 25H31V75H69V65H43V55H64V45H43V35H69Z' fill='%239872E8'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090D;
+      --surface: #17151F;
+      --surface2: #201C2B;
+      --purple: #9872E8;
+      --white: #F3F1F8;
+      --muted: #A6A1B2;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1050px, 90%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,9,13,.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--purple);
+      border-radius: 12px;
+      color: var(--purple);
+      font-size: 22px;
+    }
+
+    .brand-name { font-size: 15px; }
+
+    .nav-back {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-back:hover { color: var(--purple); }
+
+    .hero {
+      position: relative;
+      padding: 105px 0 90px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -100px;
+      top: 20px;
+      background: rgba(152,114,232,.13);
+      filter: blur(110px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 800px; position: relative; }
+
+    .eyebrow {
+      color: var(--purple);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(39px, 7vw, 70px);
+      letter-spacing: -2.5px;
+      margin-bottom: 22px;
+    }
+
+    h1 span { color: var(--purple); }
+
+    .hero-description {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-quote {
+      margin-top: 38px;
+      padding-left: 20px;
+      border-left: 2px solid var(--purple);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(17px, 3vw, 23px);
+      line-height: 1.55;
+    }
+
+    section { padding: 82px 0; }
+
+    .section-label {
+      color: var(--purple);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: clamp(27px, 4.5vw, 39px);
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .section-copy {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-copy p + p { margin-top: 16px; }
+
+    .intro-section {
+      background: linear-gradient(180deg, #0D0C12, var(--bg));
+    }
+
+    .statement {
+      margin-top: 32px;
+      padding: 30px;
+      border: 1px solid rgba(152,114,232,.2);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(152,114,232,.1), var(--surface));
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .info-card {
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .card-number {
+      display: inline-block;
+      color: var(--purple);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ai-section {
+      background: #0E0D13;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ai-panel {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 35px;
+      align-items: center;
+      padding: 38px;
+      border: 1px solid rgba(152,114,232,.22);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(152,114,232,.16), transparent 50%),
+        var(--surface);
+    }
+
+    .ai-symbol {
+      width: 160px;
+      height: 160px;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(152,114,232,.35);
+      border-radius: 50%;
+      color: var(--purple);
+      font-family: 'Poppins', sans-serif;
+      font-size: 45px;
+      font-weight: 800;
+      box-shadow: 0 0 65px rgba(152,114,232,.1);
+    }
+
+    .ai-panel h2 {
+      font-size: clamp(25px, 4vw, 35px);
+      margin-bottom: 17px;
+    }
+
+    .ai-panel p { color: var(--muted); font-size: 14px; }
+    .ai-panel p + p { margin-top: 14px; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 35px;
+    }
+
+    .pillar {
+      padding: 27px 22px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .pillar-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--purple);
+      background: rgba(152,114,232,.12);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+    }
+
+    .pillar h3 { font-size: 16px; margin-bottom: 10px; }
+    .pillar p { color: var(--muted); font-size: 12px; }
+
+    .audience-section {
+      background: #0E0D13;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .audience-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .audience-item {
+      padding: 17px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--white);
+      font-size: 13px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 32px;
+    }
+
+    .value-item {
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .value-item h3 { font-size: 16px; margin-bottom: 8px; }
+    .value-item p { color: var(--muted); font-size: 12px; }
+
+    .philosophy-panel {
+      padding: 42px;
+      border: 1px solid rgba(152,114,232,.25);
+      border-radius: 20px;
+      background: linear-gradient(130deg, #20192E, #111016);
+    }
+
+    .philosophy-panel h2 {
+      font-size: clamp(27px, 4vw, 39px);
+      margin-bottom: 18px;
+    }
+
+    .philosophy-panel p { color: var(--muted); font-size: 14px; }
+
+    .closing {
+      text-align: center;
+      padding: 85px 0;
+    }
+
+    .closing h2 {
+      font-size: clamp(29px, 5vw, 43px);
+      margin-bottom: 15px;
+    }
+
+    .closing p {
+      max-width: 570px;
+      color: var(--muted);
+      margin: 0 auto 27px;
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      padding: 13px 21px;
+      border-radius: 9px;
+      background: var(--purple);
+      color: #100C19;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .button:hover { transform: translateY(-3px); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 27px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    footer p { color: var(--muted); font-size: 11px; }
+    footer strong { color: var(--purple); font-weight: 600; }
+
+    @media (max-width: 700px) {
+      .hero { padding: 78px 0 70px; }
+      section { padding: 65px 0; }
+      .vision-grid, .pillars-grid, .audience-list, .values-grid, .ai-panel {
+        grid-template-columns: 1fr;
+      }
+      .ai-panel { padding: 28px 22px; }
+      .ai-symbol { width: 125px; height: 125px; font-size: 36px; }
+      .philosophy-panel { padding: 30px 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <a href="index.html" class="brand" aria-label="EDDI DIGITAL home">
+        <span class="logo">E</span>
+        <span class="brand-name">EDDI DIGITAL</span>
+      </a>
+      <a href="index.html" class="nav-back">← Back to homepage</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Discover EDDI DIGITAL</p>
+        <h1>More than technology.<br><span>A direction for tomorrow.</span></h1>
+        <p class="hero-description">
+          We are an emerging technology brand exploring how creativity,
+          software and artificial intelligence can work alongside humanity
+          to make everyday life better.
+        </p>
+        <div class="hero-quote">
+          "We don't just see what AI can do today.
+          We see what humanity and AI could achieve together tomorrow."
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-section">
+      <div class="container">
+        <p class="section-label">01 / Who we are</p>
+        <h2 class="section-title">An idea growing into a technology brand.</h2>
+        <div class="section-copy">
+          <p>
+            EDDI DIGITAL is an emerging technology brand built around
+            useful digital solutions, practical innovation and the belief
+            that technology should serve people.
+          </p>
+          <p>
+            We explore the development of websites, applications and
+            software concepts while looking towards the possibilities
+            created by artificial intelligence and intelligent systems.
+          </p>
+          <p>
+            We are still learning, developing and evolving. Our ambition
+            is not to claim that we have already built the future, but
+            to contribute to shaping it through consistent learning,
+            experimentation and meaningful work.
+          </p>
+        </div>
+
+        <div class="statement">
+          Technology is most valuable when it turns ideas into useful
+          experiences and helps people do more with what they have.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p class="section-label">02 / Our direction</p>
+        <h2 class="section-title">Vision and mission.</h2>
+        <div class="vision-grid">
+          <article class="info-card">
+            <span class="card-number">OUR VISION</span>
+            <h3>A future where technology works alongside humanity.</h3>
+            <p>
+              We envision a world where digital technology and artificial
+              intelligence support human potential, improve everyday
+              experiences and open new possibilities for individuals,
+              businesses and communities.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">OUR MISSION</span>
+            <h3>Turn useful ideas into practical digital solutions.</h3>
+            <p>
+              Our mission is to combine technology, creativity,
+              continuous learning and practical problem-solving to
+              explore and develop digital experiences that address
+              real needs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <div class="container">
+        <div class="ai-panel">
+          <div class="ai-symbol">AI</div>
+          <div>
+            <p class="section-label">03 / Looking ahead</p>
+            <h2>Humanity and AI, building a better tomorrow.</h2>
+            <p>
+              Artificial intelligence is becoming an important part
+              of the world's technological future. We believe its
+              greatest potential lies not simply in what machines can
+              do, but in how people can use these capabilities to
+              solve problems and create new opportunities.
+            </p>
+            <p>
+              EDDI DIGITAL aims to explore this changing landscape
+              through learning, experimentation and the development
+              of useful ideas involving AI, automation and intelligent
+              software.
+            </p>
+            <p>
+              Our interest is in responsible, practical innovation:
+              technology that supports human ability rather than
+              treating people as an afterthought.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p class="section-label">04 / What we do</p>
+        <h2 class="section-title">Our areas of exploration.</h2>
+        <div class="section-copy">
+          <p>
+            Our work is centred on creating and exploring digital
+            solutions. These are the areas guiding our development:
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-mark">01</div>
+            <h3>Website Development</h3>
+            <p>
+              Building responsive websites and online experiences
+              that communicate ideas and establish digital presence.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-mark">02</div>
+            <h3>Application Development</h3>
+            <p>
+              Exploring mobile and web applications designed
+              around practical needs and useful experiences.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-mark">03</div>
+            <h3>Business Software</h3>
+            <p>
+              Developing software concepts and tools that can
+              simplify organisation and everyday workflows.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <div class="container">
+        <p class="section-label">05 / Future pillars</p>
+        <h2 class="section-title">Where the brand aims to grow.</h2>
+        <div class="section-copy">
+          <p>
+            Our longer-term direction is organised around three
+            developing areas. They represent ambitions and future
+            areas of work, not claims that every product is already available.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-mark">AI</div>
+            <h3>EDDI AI</h3>
+            <p>
+              Exploring artificial intelligence, useful intelligent
+              tools, automation and human-centred AI experiences.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-mark">S</div>
+            <h3>EDDI SOFTWARE</h3>
+            <p>
+              A direction focused on applications, software products
+              and digital systems that solve practical problems.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-mark">I</div>
+            <h3>EDDI INNOVATION</h3>
+            <p>
+              A space for experimentation, new ideas and exploring
+              what useful technology could become.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience-section">
+      <div class="container">
+        <p class="section-label">06 / Who we build for</p>
+        <h2 class="section-title">Technology should reach people.</h2>
+        <div class="section-copy">
+          <p>
+            We want our work and future solutions to be relevant
+            to people and organisations with different needs.
+            Our intended audience includes:
+          </p>
+        </div>
+
+        <div class="audience-list">
+          <div class="audience-item">Individuals</div>
+          <div class="audience-item">Students</div>
+          <div class="audience-item">Educational institutions</div>
+          <div class="audience-item">Small businesses</div>
+          <div class="audience-item">Growing organisations</div>
+          <div class="audience-item">Future technology users</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p class="section-label">07 / What guides us</p>
+        <h2 class="section-title">Our core values.</h2>
+
+        <div class="values-grid">
+          <article class="value-item">
+            <h3>Innovation</h3>
+            <p>
+              Remaining curious, exploring possibilities and
+              finding better ways to approach challenges.
+            </p>
+          </article>
+
+          <article class="value-item">
+            <h3>Human-centred technology</h3>
+            <p>
+              Keeping people, their needs and their experiences
+              at the centre of what we create.
+            </p>
+          </article>
+
+          <article class="value-item">
+            <h3>Practicality</h3>
+            <p>
+              Valuing solutions that serve a real purpose
+              over technology that exists only to impress.
+            </p>
+          </article>
+
+          <article class="value-item">
+            <h3>Creativity</h3>
+            <p>
+              Giving ideas room to grow and approaching
+              problems with imagination and fresh thinking.
+            </p>
+          </article>
+
+          <article class="value-item">
+            <h3>Continuous evolution</h3>
+            <p>
+              Learning, improving and adapting as technology
+              and the needs of people change.
+            </p>
+          </article>
+
+          <article class="value-item">
+            <h3>Responsible progress</h3>
+            <p>
+              Exploring new capabilities thoughtfully and
+              considering how technology affects people.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <div class="container">
+        <div class="philosophy-panel">
+          <p class="section-label">08 / Our philosophy</p>
+          <h2>Technology should do more than exist. It should make a difference.</h2>
+          <p>
+            We believe that the value of technology is not measured
+            only by how advanced it appears. Its value is also found
+            in the problems it helps solve, the time it saves, the
+            opportunities it creates and the people it supports.
+          </p>
+          <br>
+          <p>
+            That belief shapes the way we approach our ideas:
+            start with a purpose, understand the problem, explore
+            what is possible and work towards something useful.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <p class="eyebrow">The EDDI DIGITAL direction</p>
+        <h2>We are building towards tomorrow.</h2>
+        <p>
+          The journey is ongoing. Every idea, lesson and project
+          is part of a larger direction: making technology more
+          useful for humanity.
+        </p>
+        <a href="index.html" class="button">Return to homepage</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>© <span id="year"></span> EDDI DIGITAL. All rights reserved.</p>
+      <p>Technology, made useful. <strong>Developed by 運命</strong></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
