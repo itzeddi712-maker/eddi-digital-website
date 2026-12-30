@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090D">
+  <meta name="robots" content="noindex, nofollow">
+  <title>EDDI DIGITAL — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#09090D;--panel:#17151F;--panel2:#201C2B;--purple:#9872E8;--white:#F3F1F8;--muted:#A6A1B2;--border:rgba(255,255,255,.09);--red:#e36c78;--green:#65c99a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--white);font-family:Inter,sans-serif;line-height:1.6;min-height:100vh}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+    .muted{color:var(--muted)}
+    .eyebrow{color:var(--purple);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}
+    h1,h2,h3{font-family:Poppins,sans-serif;line-height:1.25}
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+    .auth-card{width:min(430px,100%);background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:20px;padding:34px;box-shadow:0 25px 80px rgba(0,0,0,.3)}
+    .brand{display:flex;align-items:center;gap:11px;font:800 15px Poppins,sans-serif;letter-spacing:1px;margin-bottom:34px}
+    .logo{width:40px;height:40px;border:1px solid var(--purple);border-radius:12px;display:grid;place-items:center;color:var(--purple);font-size:22px}
+    .auth-card h1{font-size:27px;margin:10px 0}
+    .auth-card>p{color:var(--muted);font-size:13px;margin-bottom:24px}
+    label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin:15px 0 7px}
+    input,textarea,select{width:100%;background:#0e0d13;color:var(--white);border:1px solid var(--border);border-radius:9px;padding:12px 13px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+    textarea{min-height:100px;resize:vertical}
+    .btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:12px;transition:.2s}
+    .btn-primary{background:var(--purple);color:#100C19}
+    .btn-secondary{background:var(--panel2);color:var(--white);border:1px solid var(--border)}
+    .btn-danger{background:rgba(227,108,120,.13);color:#ff9ba4;border:1px solid rgba(227,108,120,.25)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .full{width:100%;margin-top:18px}
+    .notice{font-size:12px;margin-top:14px;min-height:20px;color:var(--muted)}
+    .notice.error{color:#ff9ba4}.notice.success{color:var(--green)}
+    .shell{min-height:100vh}
+    .topbar{height:72px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1240px)/2));position:sticky;top:0;background:rgba(9,9,13,.94);backdrop-filter:blur(18px);z-index:5}
+    .topbar .brand{margin:0}
+    .top-actions{display:flex;align-items:center;gap:12px}
+    .top-actions span{font-size:12px;color:var(--muted)}
+    .layout{width:min(1240px,94%);margin:28px auto;display:grid;grid-template-columns:220px 1fr;gap:24px}
+    .sidebar{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:14px;height:max-content;position:sticky;top:94px}
+    .nav-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:var(--muted);padding:12px;border-radius:9px;font-size:12px;margin:2px 0}
+    .nav-btn:hover,.nav-btn.active{background:rgba(152,114,232,.13);color:var(--white)}
+    .nav-btn.active{box-shadow:inset 2px 0 var(--purple)}
+    .main{min-width:0}
+    .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:4px 0 24px}
+    .page-head h1{font-size:27px;margin-top:7px}
+    .page-head p{font-size:12px;color:var(--muted);margin-top:5px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+    .stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px}
+    .stat span{display:block;color:var(--muted);font-size:11px}
+    .stat strong{display:block;font:700 27px Poppins,sans-serif;margin-top:7px}
+    .panel{margin-bottom:18px}
+    .panel h2{font-size:15px;margin-bottom:14px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:600px}
+    th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);font-size:11px;vertical-align:middle}
+    th{color:var(--muted);font-weight:600}
+    td{color:#e4e0ed}
+    .tag{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;background:rgba(152,114,232,.13);color:#c7b0ff}
+    .tag.green{background:rgba(101,201,154,.12);color:var(--green)}
+    .tag.red{background:rgba(227,108,120,.12);color:#ff9ba4}
+    .actions-cell{display:flex;gap:7px;white-space:nowrap}
+    .small-btn{background:var(--panel2);border:1px solid var(--border);color:var(--white);padding:6px 9px;border-radius:7px;font-size:10px}
+    .empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .form-grid .wide{grid-column:1/-1}
+    .form-actions{display:flex;gap:9px;margin-top:16px}
+    .message-card{padding:15px 0;border-bottom:1px solid var(--border)}
+    .message-card:last-child{border:0}
+    .message-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .message-card h3{font-size:13px}
+    .message-card p{font-size:12px;color:var(--muted);margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .message-meta{font-size:10px;color:var(--muted)}
+    .mobile-note{display:none}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.nav-btn{white-space:nowrap;width:auto;margin:0}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.topbar{padding:0 14px}.top-actions span{display:none}.layout{width:92%;margin:18px auto}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:23px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.auth-card{padding:25px}}
+  </style>
+</head>
+<body>
+  <section id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand"><span class="logo">E</span><span>EDDI DIGITAL</span></div>
+      <div class="eyebrow">Private administration</div>
+      <h1>Admin sign in</h1>
+      <p>Enter your authorised administrator email. We'll send a secure sign-in link to your inbox.</p>
+      <form id="loginForm">
+        <label for="email">Administrator email</label>
+        <input id="email" type="email" value="itzeddi712@gmail.com" autocomplete="email" required>
+        <button class="btn btn-primary full" id="loginBtn" type="submit">Send secure sign-in link</button>
+      </form>
+      <div id="authNotice" class="notice" role="status"></div>
+      <p class="muted" style="font-size:10px;margin:18px 0 0">Access is restricted to accounts approved in EDDI DIGITAL's admin list.</p>
+    </div>
+  </section>
+
+  <section id="dashboardView" class="shell hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">E</span><span>EDDI DIGITAL</span></div>
+      <div class="top-actions"><span id="signedInEmail"></span><button class="btn btn-secondary" id="signOutBtn">Sign out</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-page="overview">◫ Overview</button>
+        <button class="nav-btn" data-page="apps">▣ Applications</button>
+        <button class="nav-btn" data-page="messages">✉ Messages</button>
+        <button class="nav-btn" data-page="announcements">▤ Announcements</button>
+      </aside>
+      <main class="main">
+        <section id="overviewPage">
+          <div class="page-head"><div><div class="eyebrow">Workspace</div><h1>Overview</h1><p>Your EDDI DIGITAL administration at a glance.</p></div></div>
+          <div class="stats">
+            <div class="stat"><span>Applications</span><strong id="statApps">—</strong></div>
+            <div class="stat"><span>Published apps</span><strong id="statPublished">—</strong></div>
+            <div class="stat"><span>New messages</span><strong id="statMessages">—</strong></div>
+            <div class="stat"><span>Announcements</span><strong id="statAnnouncements">—</strong></div>
+          </div>
+          <div class="panel"><h2>Quick information</h2><p class="muted" style="font-size:12px">Manage application details and download links, publish announcements, and review messages sent through the website. Website visitor statistics remain available in Vercel Analytics.</p></div>
+          <div class="panel"><h2>Recent contact messages</h2><div id="recentMessages" class="empty">Loading…</div></div>
+        </section>
+
+        <section id="appsPage" class="hidden">
+          <div class="page-head"><div><div class="eyebrow">Product catalogue</div><h1>Applications</h1><p>Add, edit, publish or hide applications.</p></div><button class="btn btn-primary" id="addAppBtn">+ Add application</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Application</th><th>Version</th><th>Platform</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="appsTable"></tbody></table></div><div id="appsEmpty" class="empty hidden">No applications found.</div></div>
+          <div id="appFormPanel" class="panel hidden">
+            <h2 id="appFormTitle">Add application</h2>
+            <form id="appForm">
+              <input type="hidden" id="appId">
+              <div class="form-grid">
+                <div><label for="appName">Application name</label><input id="appName" required maxlength="120"></div>
+                <div><label for="appSlug">Unique slug</label><input id="appSlug" required maxlength="140" placeholder="eddi-example-app"></div>
+                <div class="wide"><label for="appDescription">Description</label><textarea id="appDescription" maxlength="1000"></textarea></div>
+                <div><label for="appVersion">Version</label><input id="appVersion" value="1.0.0" required></div>
+                <div><label for="appPlatform">Platform</label><select id="appPlatform"><option>Android</option><option>Web</option><option>Windows</option><option>iOS</option><option>Other</option></select></div>
+                <div><label for="appSize">File size</label><input id="appSize" placeholder="37.53 MB"></div>
+                <div><label for="appOrder">Display order</label><input id="appOrder" type="number" value="0"></div>
+                <div class="wide"><label for="appUrl">Download URL</label><input id="appUrl" type="url" required placeholder="https://…"></div>
+                <div class="wide"><label><input id="appPublished" type="checkbox" checked style="width:auto;margin-right:8px"> Published on website</label></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Save application</button><button class="btn btn-secondary" type="button" id="cancelAppBtn">Cancel</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section id="messagesPage" class="hidden">
+          <div class="page-head"><div><div class="eyebrow">Inbox</div><h1>Contact messages</h1><p>Review and update incoming support messages.</p></div></div>
+          <div class="panel"><div id="messagesList" class="empty">Loading…</div></div>
+        </section>
+
+        <section id="announcementsPage" class="hidden">
+          <div class="page-head"><div><div class="eyebrow">Website updates</div><h1>Announcements</h1><p>Create and publish notices for your visitors.</p></div><button class="btn btn-primary" id="addAnnouncementBtn">+ New announcement</button></div>
+          <div id="announcementList" class="panel"><div class="empty">Loading…</div></div>
+          <div id="announcementFormPanel" class="panel hidden">
+            <h2 id="announcementFormTitle">New announcement</h2>
+            <form id="announcementForm">
+              <input type="hidden" id="announcementId">
+              <label for="announcementTitle">Title</label><input id="announcementTitle" required maxlength="180">
+              <label for="announcementBody">Message</label><textarea id="announcementBody" required maxlength="5000"></textarea>
+              <label><input id="announcementPublished" type="checkbox" style="width:auto;margin-right:8px"> Publish immediately</label>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Save announcement</button><button class="btn btn-secondary" type="button" id="cancelAnnouncementBtn">Cancel</button></div>
+            </form>
+          </div>
+        </section>
+        <div id="appNotice" class="notice" role="status"></div>
+      </main>
+    </div>
+  </section>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://bpihuuuwnoawcqhjvsqc.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_r8zQxBPSo8MRtQEIUMQC9A_kzygqnO1";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const $ = (id) => document.getElementById(id);
+    const authView = $("authView");
+    const dashboardView = $("dashboardView");
+    let currentUser = null;
+    let appsCache = [];
+    let announcementsCache = [];
+    let messagesCache = [];
+
+    function notice(message, type = "") {
+      const el = $("appNotice");
+      el.textContent = message;
+      el.className = "notice " + type;
+      if (message) setTimeout(() => { if (el.textContent === message) el.textContent = ""; }, 5000);
+    }
+    function authNotice(message, type = "") {
+      $("authNotice").textContent = message;
+      $("authNotice").className = "notice " + type;
+    }
+    function showAuth() { authView.classList.remove("hidden"); dashboardView.classList.add("hidden"); }
+    function showDashboard() { authView.classList.add("hidden"); dashboardView.classList.remove("hidden"); $("signedInEmail").textContent = currentUser?.email || ""; }
+    function safe(value = "") {
+      return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+    function dateText(value) {
+      return value ? new Date(value).toLocaleString() : "—";
+    }
+
+    async function verifyAdmin(user) {
+      const { data, error } = await supabase.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("This account is not authorised as an administrator.");
+      return true;
+    }
+
+    async function handleSession(session) {
+      if (!session?.user) { currentUser = null; showAuth(); return; }
+      try {
+        await verifyAdmin(session.user);
+        currentUser = session.user;
+        showDashboard();
+        await refreshAll();
+      } catch (error) {
+        await supabase.auth.signOut();
+        currentUser = null;
+        showAuth();
+        authNotice(error.message || "Administrator access could not be verified.", "error");
+      }
+    }
+
+    $("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = $("email").value.trim();
+      const btn = $("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      authNotice("");
+      try {
+        const { error } = await supabase.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: false, emailRedirectTo: window.location.href.split("#")[0] }
+        });
+        if (error) throw error;
+        authNotice("Sign-in link sent. Open the latest email on this device to finish signing in.", "success");
+      } catch (error) {
+        authNotice(error.message || "Could not send the sign-in link.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send secure sign-in link";
+      }
+    });
+
+    $("signOutBtn").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      currentUser = null;
+      showAuth();
+      authNotice("You have signed out.", "success");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === button));
+        ["overview","apps","messages","announcements"].forEach(page => $(page + "Page").classList.toggle("hidden", page !== button.dataset.page));
+        notice("");
+      });
+    });
+
+    async function refreshAll() {
+      await Promise.all([loadApps(), loadMessages(), loadAnnouncements()]);
+      updateStats();
+      renderRecentMessages();
+    }
+
+    async function loadApps() {
+      const { data, error } = await supabase.from("applications").select("*").order("sort_order").order("created_at", {ascending:false});
+      if (error) throw error;
+      appsCache = data || [];
+      $("appsTable").innerHTML = appsCache.map(app => `
+        <tr>
+          <td><strong>${safe(app.name)}</strong><br><span class="muted">${safe(app.slug)}</span></td>
+          <td>${safe(app.version)}</td><td>${safe(app.platform)}</td>
+          <td><span class="tag ${app.is_published ? "green" : "red"}">${app.is_published ? "Published" : "Hidden"}</span></td>
+          <td><div class="actions-cell"><button class="small-btn" data-edit-app="${app.id}">Edit</button><button class="small-btn" data-toggle-app="${app.id}">${app.is_published ? "Hide" : "Publish"}</button></div></td>
+        </tr>`).join("");
+      $("appsEmpty").classList.toggle("hidden", appsCache.length > 0);
+      $("appsTable").querySelectorAll("[data-edit-app]").forEach(b => b.addEventListener("click", () => editApp(b.dataset.editApp)));
+      $("appsTable").querySelectorAll("[data-toggle-app]").forEach(b => b.addEventListener("click", () => toggleApp(b.dataset.toggleApp)));
+    }
+
+    function resetAppForm() {
+      $("appForm").reset(); $("appId").value = ""; $("appVersion").value = "1.0.0"; $("appOrder").value = "0"; $("appPublished").checked = true;
+      $("appFormTitle").textContent = "Add application"; $("appFormPanel").classList.add("hidden");
+    }
+    $("addAppBtn").addEventListener("click", () => { resetAppForm(); $("appFormPanel").classList.remove("hidden"); $("appFormPanel").scrollIntoView({behavior:"smooth"}); });
+    $("cancelAppBtn").addEventListener("click", resetAppForm);
+    function editApp(id) {
+      const app = appsCache.find(x => x.id === id); if (!app) return;
+      $("appId").value = app.id; $("appName").value = app.name; $("appSlug").value = app.slug; $("appDescription").value = app.description || "";
+      $("appVersion").value = app.version; $("appPlatform").value = app.platform; $("appSize").value = app.file_size || ""; $("appOrder").value = app.sort_order;
+      $("appUrl").value = app.download_url; $("appPublished").checked = app.is_published; $("appFormTitle").textContent = "Edit application";
+      $("appFormPanel").classList.remove("hidden"); $("appFormPanel").scrollIntoView({behavior:"smooth"});
+    }
+    $("appForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const id = $("appId").value;
+      const payload = {
+        name: $("appName").value.trim(), slug: $("appSlug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-"),
+        description: $("appDescription").value.trim(), version: $("appVersion").value.trim(), platform: $("appPlatform").value,
+        file_size: $("appSize").value.trim() || null, sort_order: Number($("appOrder").value || 0),
+        download_url: $("appUrl").value.trim(), is_published: $("appPublished").checked, updated_at: new Date().toISOString()
+      };
+      try {
+        const query = id ? supabase.from("applications").update(payload).eq("id", id) : supabase.from("applications").insert(payload);
+        const { error } = await query; if (error) throw error;
+        resetAppForm(); await loadApps(); updateStats(); notice("Application saved successfully.", "success");
+      } catch (error) { notice(error.message, "error"); }
+    });
+    async function toggleApp(id) {
+      const app = appsCache.find(x => x.id === id); if (!app) return;
+      const { error } = await supabase.from("applications").update({is_published:!app.is_published,updated_at:new Date().toISOString()}).eq("id",id);
+      if (error) notice(error.message,"error"); else { await loadApps(); updateStats(); notice("Application visibility updated.","success"); }
+    }
+
+    async function loadMessages() {
+      const { data, error } = await supabase.from("contact_messages").select("*").order("created_at",{ascending:false});
+      if (error) throw error;
+      messagesCache = data || [];
+      $("messagesList").innerHTML = messagesCache.length ? messagesCache.map(message => `
+        <article class="message-card">
+          <div class="message-top"><div><h3>${safe(message.subject)}</h3><div class="message-meta">${safe(message.name)} · ${safe(message.email || "No email")} · ${dateText(message.created_at)}</div></div>
+          <span class="tag ${message.status === "new" ? "red" : message.status === "resolved" ? "green" : ""}">${safe(message.status)}</span></div>
+          <p>${safe(message.message)}</p>
+          <div class="actions-cell">
+            <button class="small-btn" data-status="${message.id}" data-value="read">Mark read</button>
+            <button class="small-btn" data-status="${message.id}" data-value="resolved">Resolve</button>
+          </div>
+        </article>`).join("") : '<div class="empty">No contact messages yet. Messages submitted through a website contact form will appear here.</div>';
+      $("messagesList").querySelectorAll("[data-status]").forEach(b => b.addEventListener("click", () => updateMessageStatus(b.dataset.status,b.dataset.value)));
+    }
+    async function updateMessageStatus(id,status) {
+      const {error} = await supabase.from("contact_messages").update({status}).eq("id",id);
+      if(error) notice(error.message,"error"); else {await loadMessages();updateStats();renderRecentMessages();notice("Message status updated.","success");}
+    }
+    function renderRecentMessages() {
+      const recent = messagesCache.slice(0,4);
+      $("recentMessages").innerHTML = recent.length ? recent.map(m => `<div class="message-card"><div class="message-top"><strong style="font-size:12px">${safe(m.subject)}</strong><span class="tag ${m.status==="new"?"red":""}">${safe(m.status)}</span></div><div class="message-meta">${safe(m.name)} · ${dateText(m.created_at)}</div></div>`).join("") : "No contact messages yet.";
+    }
+
+    async function loadAnnouncements() {
+      const {data,error} = await supabase.from("announcements").select("*").order("created_at",{ascending:false});
+      if(error) throw error;
+      announcementsCache = data || [];
+      $("announcementList").innerHTML = announcementsCache.length ? announcementsCache.map(a => `
+        <div class="message-card"><div class="message-top"><h3>${safe(a.title)}</h3><span class="tag ${a.is_published?"green":"red"}">${a.is_published?"Published":"Draft"}</span></div>
+          <p>${safe(a.body)}</p><div class="message-meta">Created ${dateText(a.created_at)}</div>
+          <div class="actions-cell"><button class="small-btn" data-edit-announcement="${a.id}">Edit</button><button class="small-btn" data-toggle-announcement="${a.id}">${a.is_published?"Unpublish":"Publish"}</button></div>
+        </div>`).join("") : '<div class="empty">No announcements yet.</div>';
+      $("announcementList").querySelectorAll("[data-edit-announcement]").forEach(b => b.addEventListener("click",()=>editAnnouncement(b.dataset.editAnnouncement)));
+      $("announcementList").querySelectorAll("[data-toggle-announcement]").forEach(b => b.addEventListener("click",()=>toggleAnnouncement(b.dataset.toggleAnnouncement)));
+    }
+    function resetAnnouncementForm() {
+      $("announcementForm").reset();$("announcementId").value="";$("announcementFormTitle").textContent="New announcement";$("announcementFormPanel").classList.add("hidden");
+    }
+    $("addAnnouncementBtn").addEventListener("click",()=>{resetAnnouncementForm();$("announcementFormPanel").classList.remove("hidden");$("announcementFormPanel").scrollIntoView({behavior:"smooth"});});
+    $("cancelAnnouncementBtn").addEventListener("click",resetAnnouncementForm);
+    function editAnnouncement(id) {
+      const a=announcementsCache.find(x=>x.id===id);if(!a)return;
+      $("announcementId").value=a.id;$("announcementTitle").value=a.title;$("announcementBody").value=a.body;$("announcementPublished").checked=a.is_published;
+      $("announcementFormTitle").textContent="Edit announcement";$("announcementFormPanel").classList.remove("hidden");$("announcementFormPanel").scrollIntoView({behavior:"smooth"});
+    }
+    $("announcementForm").addEventListener("submit",async event=>{
+      event.preventDefault();const id=$("announcementId").value;const published=$("announcementPublished").checked;
+      const payload={title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),is_published:published,published_at:published?new Date().toISOString():null,updated_at:new Date().toISOString()};
+      try{
+        const query=id?supabase.from("announcements").update(payload).eq("id",id):supabase.from("announcements").insert(payload);
+        const {error}=await query;if(error)throw error;resetAnnouncementForm();await loadAnnouncements();updateStats();notice("Announcement saved.","success");
+      }catch(error){notice(error.message,"error");}
+    });
+    async function toggleAnnouncement(id) {
+      const a=announcementsCache.find(x=>x.id===id);if(!a)return;const published=!a.is_published;
+      const {error}=await supabase.from("announcements").update({is_published:published,published_at:published?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",id);
+      if(error)notice(error.message,"error");else{await loadAnnouncements();updateStats();notice("Announcement visibility updated.","success");}
+    }
+    function updateStats() {
+      $("statApps").textContent=appsCache.length;
+      $("statPublished").textContent=appsCache.filter(a=>a.is_published).length;
+      $("statMessages").textContent=messagesCache.filter(m=>m.status==="new").length;
+      $("statAnnouncements").textContent=announcementsCache.filter(a=>a.is_published).length;
+    }
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => handleSession(session), 0);
+    });
+    const {data:{session}} = await supabase.auth.getSession();
+    await handleSession(session);
+  </script>
+</body>
+</html>
