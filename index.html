@@ -347,6 +347,9 @@
     }
 
     .about-panel {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       background: linear-gradient(145deg, var(--surface-light), var(--surface));
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -357,7 +360,39 @@
       justify-content: space-between;
     }
 
+    /* A restrained orbital detail follows the rounded-square frame. */
+    .about-orbit {
+      position: absolute;
+      inset: 13px;
+      z-index: 0;
+      border: 1px solid rgba(167,139,250,.13);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .about-orbit::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D1C2FF;
+      box-shadow: 0 0 10px rgba(167,139,250,.7), 0 0 20px rgba(167,139,250,.35);
+      offset-path: inset(-3px round 13px);
+      offset-distance: 0%;
+      offset-anchor: center;
+      animation: aboutOrbit 8s linear infinite;
+    }
+
+    @keyframes aboutOrbit {
+      to { offset-distance: 100%; }
+    }
+
     .about-panel .big-e {
+      position: relative;
+      z-index: 1;
       color: var(--purple);
       font-family: 'Space Grotesk', sans-serif;
       font-size: 100px;
@@ -366,8 +401,14 @@
     }
 
     .about-panel p {
+      position: relative;
+      z-index: 1;
       color: var(--muted);
       font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-orbit::after { animation: none; }
     }
 
     .text-link {
@@ -1536,6 +1577,7 @@
           </div>
 
           <div class="about-panel">
+            <span class="about-orbit" aria-hidden="true"></span>
             <div class="big-e">E.</div>
             <p>Ideas into digital experiences. Solutions into reality.</p>
           </div>
