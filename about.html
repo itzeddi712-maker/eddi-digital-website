@@ -81,7 +81,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -142,7 +142,7 @@
     }
 
     .logo {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 1.5px;
@@ -179,7 +179,7 @@
     }
 
     h1, h2, h3 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       line-height: 1.25;
     }
 
@@ -443,7 +443,7 @@
       --border: rgba(190,176,230,.13);
     }
     body { font-family: Inter, sans-serif; letter-spacing: -.12px; }
-    h1, h2, h3, .logo { font-family: Poppins, sans-serif; }
+    h1, h2, h3, .logo { font-family: Space Grotesk, sans-serif; }
     header { background: rgba(8,8,12,.94); }
     .hero {
       background: radial-gradient(ellipse at 50% 0%, rgba(124,92,196,.12), transparent 62%);
@@ -486,7 +486,90 @@
     @media (max-width: 750px) {
       h1 { letter-spacing: -1.8px; }
     }
-  </style>
+
+    /* Match the homepage's refined typography and lighting */
+    h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; }
+    .logo { font-weight: 700; letter-spacing: 1.1px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(153,119,235,.16), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.012), transparent 72%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(720px, 90vw);
+      height: 1px;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(190,176,230,.24), transparent);
+    }
+    h1 { font-weight: 700; }
+    .section-heading h2, .statement h2, .closing h2, .contact-cta h2 {
+      letter-spacing: -.8px;
+      font-weight: 650;
+    }
+    .panel, .pillar {
+      position: relative;
+      overflow: hidden;
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .panel::before, .pillar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(190,176,230,.3), transparent);
+    }
+    .panel:hover {
+      transform: translateY(-4px);
+      border-color: rgba(180,155,255,.38);
+      box-shadow: 0 22px 54px rgba(0,0,0,.24);
+    }
+    .pillar { transition: border-color .25s ease, transform .25s ease; }
+    .pillar:hover { transform: translateY(-3px); border-color: rgba(180,155,255,.32); }
+    .statement, .contact-cta {
+      position: relative;
+      overflow: hidden;
+    }
+    .statement::before, .contact-cta::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 220px;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(167,139,250,.13);
+      filter: blur(65px);
+      pointer-events: none;
+    }
+    .button {
+      padding: 13px 25px;
+      box-shadow: 0 9px 26px rgba(145,112,228,.16);
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 30px rgba(145,112,228,.22);
+      filter: brightness(1.06);
+    }
+    @media (max-width: 750px) {
+      .hero { padding: 78px 0 62px; }
+      h1 { letter-spacing: -1.7px; }
+      .section-heading h2, .statement h2, .closing h2, .contact-cta h2 { letter-spacing: -.45px; }
+      .panel::before, .pillar::before { left: 18px; right: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel:hover, .pillar:hover, .button:hover { transform: none; }
+    }
+\n  </style>
 </head>
 
 <body>
