@@ -31,11 +31,27 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "EDDI DIGITAL",
-    "url": "https://eddi-digital-website.vercel.app/",
-    "description": "EDDI DIGITAL explores websites, applications and practical software solutions.",
-    "slogan": "Technology, made useful."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://eddi-digital-website.vercel.app/#organization",
+        "name": "EDDI DIGITAL",
+        "url": "https://eddi-digital-website.vercel.app/",
+        "logo": "https://eddi-digital-website.vercel.app/EDDI%20DIGITAL_%20Futuristic%20Tech%20Branding.png",
+        "description": "EDDI DIGITAL explores websites, applications and practical software solutions.",
+        "slogan": "Technology, made useful."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://eddi-digital-website.vercel.app/#website",
+        "url": "https://eddi-digital-website.vercel.app/",
+        "name": "EDDI DIGITAL",
+        "publisher": {
+          "@id": "https://eddi-digital-website.vercel.app/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
   }
   </script>
 
