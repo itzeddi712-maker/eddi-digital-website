@@ -903,6 +903,7 @@
               <span class="app-download-meta">APK · 37.53 MB</span>
               <a
                 class="app-download-button"
+                data-app-slug="eddi-study-hub"
                 href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.0/EDDI.STUDY.HUB.apk"
                 download>
                 Download EDDI STUDY HUB
@@ -919,6 +920,7 @@
               <span class="app-download-meta">APK · 4.14 MB</span>
               <a
                 class="app-download-button"
+                data-app-slug="eddi-study-hub-cbt"
                 href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.0/EDDI.STUDY.HUB-.CBT.EDITION.apk"
                 download>
                 Download CBT Edition
@@ -966,6 +968,60 @@
       <p>Technology, made useful. <strong>Developed by 運命</strong></p>
     </div>
   </footer>
+
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    const analyticsClient = createClient(
+      "https://bpihuuuwnoawcqhjvsqc.supabase.co",
+      "sb_publishable_r8zQxBPSo8MRtQEIUMQC9A_kzygqnO1"
+    );
+    function getVisitorId() {
+      const key = "eddi_analytics_visitor_id";
+      try {
+        let id = localStorage.getItem(key);
+        if (!id) {
+          id = crypto.randomUUID();
+          localStorage.setItem(key, id);
+        }
+        return id;
+      } catch {
+        return crypto.randomUUID();
+      }
+    }
+    const visitorId = getVisitorId();
+    async function recordAnalytics(eventType, appSlug = null) {
+      return analyticsClient.from("site_analytics").insert({
+        event_type: eventType,
+        visitor_id: visitorId,
+        page_path: window.location.pathname || "/",
+        app_slug: appSlug,
+        referrer: document.referrer || null
+      });
+    }
+    recordAnalytics("page_view").then(({ error }) => {
+      if (error) console.warn("Website analytics could not be recorded.", error);
+    });
+    document.querySelectorAll("[data-app-slug]").forEach((link) => {
+      link.addEventListener("click", async (event) => {
+        event.preventDefault();
+        let navigated = false;
+        const navigate = () => {
+          if (navigated) return;
+          navigated = true;
+          window.location.assign(link.href);
+        };
+        const fallback = window.setTimeout(navigate, 1200);
+        try {
+          const { error } = await recordAnalytics("app_download", link.dataset.appSlug);
+          if (error) console.warn("Download click could not be recorded.", error);
+        } finally {
+          window.clearTimeout(fallback);
+          navigate();
+        }
+      });
+    });
+  </script>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
