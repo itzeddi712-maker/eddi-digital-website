@@ -105,7 +105,24 @@ footer strong{color:#C5B4FF}
 @media(max-width:760px){.nav{min-height:65px}.nav-links{gap:13px;font-size:10px}.hero{padding:75px 0 60px}h1{letter-spacing:-1.8px}.section{padding:60px 0}.overview{grid-template-columns:1fr;gap:22px}.feature-grid{grid-template-columns:1fr 1fr}.subject-grid{grid-template-columns:1fr 1fr}.download-box{padding:34px 22px}}
 @media(max-width:480px){.brand{font-size:13px}.nav-links a:nth-child(2){display:none}.feature-grid{grid-template-columns:1fr}.subject-grid{grid-template-columns:1fr 1fr}.feature-card{min-height:auto}.hero p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-</style>
+
+/* Shared EDDI DIGITAL palette — aligned with the About page */
+:root{--bg:#08080C;--panel:#12121A;--panel2:#1B1A25;--text:#F7F5FC;--muted:#A7A3B4;--accent:#A78BFA;--border:rgba(190,176,230,.13);--eddi-lilac:#D1C2FF;--eddi-ice:#EEE8FF}
+header{background:rgba(8,8,12,.94);border-bottom-color:var(--border)}
+.mark{background:linear-gradient(145deg,rgba(167,139,250,.2),rgba(124,92,196,.06));border-color:rgba(167,139,250,.55);color:#D1C2FF}
+.eyebrow,.panel-label,.more a,footer strong{color:#C4B2FF}
+h1 span{background:linear-gradient(100deg,#D1C2FF,#A78BFA,#EEE8FF);background-clip:text;-webkit-background-clip:text;color:transparent}
+.primary{background:linear-gradient(120deg,#C4B0FF 0%,#A78BFA 52%,#8F70DE 100%);box-shadow:0 8px 24px rgba(145,112,228,.18)}
+.secondary:hover{border-color:rgba(196,176,255,.58);background:rgba(167,139,250,.055)}
+.overview-panel,.feature-card{border-color:rgba(190,176,230,.14)}
+.overview-panel{background:radial-gradient(ellipse at 90% 0%,rgba(167,139,250,.14),transparent 50%),linear-gradient(145deg,#1D1B28,#111119)}
+.features{background:#0C0C12;border-color:var(--border)}
+.feature-card{background:linear-gradient(150deg,rgba(29,27,40,.96),rgba(17,17,25,.98))}
+.download-box{background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,.16),transparent 65%),linear-gradient(145deg,#262036,#111119);border-color:rgba(167,139,250,.25)}
+.meta span,.subject{border-color:rgba(190,176,230,.16)}
+:focus-visible{outline:2px solid #D1C2FF;outline-offset:4px}
+
+  </style>
 </head>
 <body>
 <header><nav class="container nav"><a class="brand" href="index.html" aria-label="EDDI DIGITAL home"><span class="mark">E</span><span>EDDI DIGITAL</span></a><div class="nav-links"><a href="index.html#products">Products</a><a href="index.html#downloads">Downloads</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></div><a class="back" href="index.html#downloads">← All apps</a></nav></header>
