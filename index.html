@@ -762,6 +762,22 @@
       .nav-links { background: rgba(18,18,26,.98); }
     }
 
+  
+    .is-tappable { cursor: pointer; position: relative; }
+    .is-tappable:focus-visible { outline: 2px solid #A78BFA; outline-offset: 4px; }
+    .is-tappable::after {
+      content: "EXPLORE →";
+      display: block;
+      color: #B9A5F5;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-top: 18px;
+      opacity: .82;
+    }
+    .app-download-card::after { content: "VIEW DETAILS ↗"; }
+    .app-download-card .app-download-button { position: relative; z-index: 1; }
+
   </style>
 </head>
 
@@ -1128,5 +1144,35 @@
       if (window.innerWidth > 760) closeMenu();
     });
   </script>
+
+<script>
+(function () {
+  const cards = document.querySelectorAll(".service-card, .product-card, .app-download-card, .panel, .pillar");
+  cards.forEach((card) => {
+    const heading = card.querySelector("h3");
+    if (!heading) return;
+    const title = heading.textContent.trim();
+    card.classList.add("is-tappable");
+    card.setAttribute("role", "link");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", "Learn more about " + title);
+    const openDetails = () => {
+      window.location.href = "detail.html?item=" + encodeURIComponent(title);
+    };
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("a, button")) return;
+      openDetails();
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        if (event.target === card) {
+          event.preventDefault();
+          openDetails();
+        }
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
