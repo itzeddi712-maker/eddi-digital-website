@@ -518,7 +518,17 @@
   </style>
 </head>
 <body>
-  <section id="authView" class="auth-wrap">
+  <section id="bootView" class="auth-wrap">
+    <div class="auth-card" style="text-align:center">
+      <div class="brand" style="justify-content:center"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
+      <div class="eyebrow">Private administration</div>
+      <h1>Restoring your session.</h1>
+      <p>Please wait while we securely check your administrator access.</p>
+      <div style="width:34px;height:34px;margin:22px auto 0;border:2px solid rgba(167,139,250,.2);border-top-color:#A78BFA;border-radius:50%;animation:adminSpin .8s linear infinite"></div>
+    </div>
+  </section>
+  <style>@keyframes adminSpin{to{transform:rotate(360deg)}}</style>
+  <section id="authView" class="auth-wrap hidden">
     <div class="auth-card">
       <div class="brand"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
       <div id="loginPanel">
@@ -688,6 +698,7 @@
 
     const $ = (id) => document.getElementById(id);
     const authView = $("authView");
+    const bootView = $("bootView");
     const dashboardView = $("dashboardView");
     const initialUrl = new URL(window.location.href);
     const initialHash = new URLSearchParams(initialUrl.hash.replace(/^#/, ""));
@@ -698,6 +709,9 @@
       || initialHash.has("access_token");
     let recoverySessionReady = false;
     let currentUser = null;
+    let sessionLoadPromise = null;
+    let sessionLoadUserId = null;
+    let analyticsLoaded = false;
     let appsCache = [];
     let announcementsCache = [];
     let messagesCache = [];
@@ -712,8 +726,8 @@
       $("authNotice").textContent = message;
       $("authNotice").className = "notice " + type;
     }
-    function showAuth() { authView.classList.remove("hidden"); dashboardView.classList.add("hidden"); }
-    function showDashboard() { authView.classList.add("hidden"); dashboardView.classList.remove("hidden"); $("signedInEmail").textContent = currentUser?.email || ""; }
+    function showAuth() { bootView.classList.add("hidden"); authView.classList.remove("hidden"); dashboardView.classList.add("hidden"); }
+    function showDashboard() { bootView.classList.add("hidden"); authView.classList.add("hidden"); dashboardView.classList.remove("hidden"); $("signedInEmail").textContent = currentUser?.email || ""; }
     function safe(value = "") {
       return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
@@ -729,7 +743,6 @@
     }
 
     async function handleSession(session) {
-      // Never let an older persisted login bypass an active password recovery.
       if (recoveryMode) return;
       if (!session?.user) {
         currentUser = null;
@@ -737,18 +750,28 @@
         showAuthPanel("loginPanel");
         return;
       }
-      try {
-        await verifyAdmin(session.user);
-        currentUser = session.user;
-        showDashboard();
-        await refreshAll();
-      } catch (error) {
-        await supabase.auth.signOut();
-        currentUser = null;
-        showAuth();
-        showAuthPanel("loginPanel");
-        authNotice(error.message || "Administrator access could not be verified.", "error");
-      }
+      const userId = session.user.id;
+      if (currentUser?.id === userId && !dashboardView.classList.contains("hidden")) return;
+      if (sessionLoadPromise && sessionLoadUserId === userId) return sessionLoadPromise;
+      sessionLoadUserId = userId;
+      sessionLoadPromise = (async () => {
+        try {
+          await verifyAdmin(session.user);
+          currentUser = session.user;
+          showDashboard();
+          await refreshAll();
+        } catch (error) {
+          await supabase.auth.signOut();
+          currentUser = null;
+          showAuth();
+          showAuthPanel("loginPanel");
+          authNotice(error.message || "Administrator access could not be verified.", "error");
+        } finally {
+          sessionLoadPromise = null;
+          sessionLoadUserId = null;
+        }
+      })();
+      return sessionLoadPromise;
     }
 
     function showAuthPanel(panel) {
@@ -770,8 +793,9 @@
       btn.textContent = "Signing in…";
       authNotice("");
       try {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        await handleSession(data.session);
       } catch (error) {
         authNotice(error.message || "Sign-in failed. Check your details and try again.", "error");
       } finally {
@@ -860,12 +884,16 @@
       button.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === button));
         ["overview","apps","messages","announcements","analytics"].forEach(page => $(page + "Page").classList.toggle("hidden", page !== button.dataset.page));
+        if (button.dataset.page === "analytics" && !analyticsLoaded) {
+          analyticsLoaded = true;
+          loadAnalytics();
+        }
         notice("");
       });
     });
 
     async function refreshAll() {
-      await Promise.all([loadApps(), loadMessages(), loadAnnouncements(), loadAnalytics()]);
+      await Promise.all([loadApps(), loadMessages(), loadAnnouncements()]);
       updateStats();
       renderRecentMessages();
     }
@@ -1102,7 +1130,9 @@
 
       if (recoveryMode) {
         // Ignore stale SIGNED_IN/session events while the reset callback is active.
-        if (event === "SIGNED_OUT") {
+        if (event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") return;
+
+      if (event === "SIGNED_OUT") {
           recoverySessionReady = false;
         }
         return;
