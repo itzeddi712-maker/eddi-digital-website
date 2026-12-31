@@ -455,7 +455,65 @@
   
     .stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
     @media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    </style>
+  
+    /* Dedicated inbox layout */
+    .inbox-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 29px;margin:0 0 24px;border:1px solid rgba(180,155,255,.2);border-radius:17px;background:radial-gradient(ellipse at 82% 10%,rgba(167,139,250,.13),transparent 42%),linear-gradient(120deg,#201C2D,#14131D 72%);box-shadow:0 18px 42px rgba(0,0,0,.18)}
+    .inbox-kicker{font:700 9px "Space Grotesk",sans-serif;letter-spacing:2px;color:#BFAEFF}
+    .inbox-intro h2{font:600 25px "Space Grotesk",sans-serif;letter-spacing:-.8px;margin:8px 0 4px}
+    .inbox-intro p{font-size:11px;color:#AAA4B8;max-width:470px}
+    .inbox-total{min-width:105px;padding:12px 16px;border-left:1px solid rgba(190,176,230,.18);text-align:center}
+    .inbox-total strong{display:block;font:700 31px "Space Grotesk",sans-serif;letter-spacing:-1px;color:#E8E0FF}
+    .inbox-total span{display:block;font:700 8px Inter,sans-serif;letter-spacing:1.5px;color:#91899F}
+    .inbox-toolbar{display:flex;justify-content:space-between;gap:12px;margin:0 2px 11px;color:#8F899F;font:700 9px "Space Grotesk",sans-serif;letter-spacing:1.5px}
+    .inbox-toolbar span+span{font:500 10px Inter,sans-serif;letter-spacing:0;color:#777184}
+    .messages-list{display:grid;gap:12px}
+    .message-card{padding:20px 21px;border:1px solid rgba(190,176,230,.14);border-radius:15px;background:linear-gradient(145deg,rgba(29,27,40,.97),rgba(16,16,24,.99));box-shadow:0 10px 28px rgba(0,0,0,.13);transition:border-color .2s ease,transform .2s ease}
+    .message-card:hover{border-color:rgba(180,155,255,.3);transform:translateY(-1px)}
+    .message-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+    .message-identity{display:flex;align-items:flex-start;gap:13px;min-width:0}
+    .message-avatar{width:39px;height:39px;flex:none;display:grid;place-items:center;border:1px solid rgba(180,155,255,.25);border-radius:12px;background:linear-gradient(145deg,rgba(167,139,250,.2),rgba(167,139,250,.06));color:#D7CAFF;font:700 15px "Space Grotesk",sans-serif}
+    .message-heading{min-width:0}
+    .message-labels{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 5px}
+    .message-type{font:700 8px "Space Grotesk",sans-serif;letter-spacing:1.15px;color:#C7B6FF}
+    .message-type.support{color:#AFA9BE}
+    .rating-pill{padding:2px 7px;border:1px solid rgba(180,155,255,.2);border-radius:5px;color:#D9CCFF;background:rgba(167,139,250,.08);font:600 9px Inter,sans-serif}
+    .rating-pill span{color:#C4A6FF}
+    .message-heading h3{font:600 14px "Space Grotesk",sans-serif;color:#F3F0FA;overflow-wrap:anywhere}
+    .message-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px;font:10px Inter,sans-serif;color:#928CA0}
+    .message-meta strong{font-weight:600;color:#C7C1D2}
+    .message-state{display:flex;align-items:center;gap:7px;flex:none;padding-top:2px}
+    .status-dot{width:6px;height:6px;border-radius:50%;background:#8D8798}
+    .status-dot.new{background:#D69AA5;box-shadow:0 0 9px rgba(214,154,165,.35)}
+    .status-dot.resolved{background:#A78BFA}
+    .message-content{margin:17px 0 16px 52px;padding:13px 15px;border-left:2px solid rgba(167,139,250,.4);border-radius:0 8px 8px 0;background:rgba(255,255,255,.025);color:#D0CBD9;font:12px/1.75 Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+    .message-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-left:52px;padding-top:12px;border-top:1px solid rgba(190,176,230,.1)}
+    .message-date{font:700 8px "Space Grotesk",sans-serif;letter-spacing:1px;color:#777184}
+    .message-actions{display:flex;align-items:center;gap:8px}
+    .message-actions .small-btn{padding:7px 10px}
+    .resolve-btn{color:#D6C9FF;border-color:rgba(167,139,250,.24)}
+    .resolved-note{font:600 10px Inter,sans-serif;color:#B9A9E7}
+    .inbox-empty{padding:48px 20px;text-align:center;border:1px dashed rgba(190,176,230,.2);border-radius:15px;background:rgba(255,255,255,.015)}
+    .inbox-empty-mark{display:block;color:#A78BFA;font:300 28px "Space Grotesk",sans-serif;margin-bottom:8px}
+    .inbox-empty h3{font:600 16px "Space Grotesk",sans-serif;margin-bottom:5px}
+    .inbox-empty p{font:11px Inter,sans-serif;color:#918B9D}
+    @media(max-width:600px){
+      .inbox-intro{padding:20px;align-items:flex-start}
+      .inbox-intro h2{font-size:21px}
+      .inbox-total{min-width:72px;padding:8px 0 8px 10px}
+      .inbox-total strong{font-size:25px}
+      .message-card{padding:16px 14px}
+      .message-card-head{gap:8px}
+      .message-identity{gap:10px}
+      .message-avatar{width:34px;height:34px;border-radius:10px}
+      .message-state{gap:5px}
+      .message-content{margin:14px 0;padding:11px 12px}
+      .message-card-foot{margin:0;align-items:flex-start;flex-direction:column}
+      .message-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
+      .inbox-toolbar{font-size:8px}
+    }
+    @media(max-width:380px){.inbox-intro{gap:8px;padding:16px}.inbox-total{min-width:62px}.message-meta{gap:4px;flex-direction:column}}
+
+  </style>
 </head>
 <body>
   <section id="authView" class="auth-wrap">
@@ -587,8 +645,10 @@
         </section>
 
         <section id="messagesPage" class="hidden">
-          <div class="page-head"><div><div class="eyebrow">Inbox</div><h1>Contact messages</h1><p>Review and update incoming support messages.</p></div></div>
-          <div class="panel"><div id="messagesList" class="empty">Loading…</div></div>
+          <div class="page-head"><div><div class="eyebrow">Inbox / Communications</div><h1>Messages</h1><p>Private support requests and website feedback, organised in one place.</p></div></div>
+          <div class="inbox-intro"><div><span class="inbox-kicker">EDDI DIGITAL · INBOX</span><h2>Your conversations.</h2><p>Review incoming messages, track their status and close resolved conversations.</p></div><div class="inbox-total"><strong id="messageTotal">—</strong><span>ALL MESSAGES</span></div></div>
+          <div class="inbox-toolbar"><span>RECENT ACTIVITY</span><span>Newest messages first</span></div>
+          <div id="messagesList" class="messages-list"><div class="empty">Loading…</div></div>
         </section>
 
         <section id="announcementsPage" class="hidden">
@@ -919,16 +979,35 @@
       const { data, error } = await supabase.from("contact_messages").select("*").order("created_at",{ascending:false});
       if (error) throw error;
       messagesCache = data || [];
-      $("messagesList").innerHTML = messagesCache.length ? messagesCache.map(message => `
-        <article class="message-card">
-          <div class="message-top"><div><h3>${safe(message.subject)}</h3>${message.subject.startsWith("Website feedback ·") ? '<span class="tag">FEEDBACK</span>' : ""}<div class="message-meta">${safe(message.name)} · ${safe(message.email || "No email")} · ${dateText(message.created_at)}</div></div>
-          <span class="tag ${message.status === "new" ? "red" : message.status === "resolved" ? "green" : ""}">${safe(message.status)}</span></div>
-          <p>${safe(message.message)}</p>
-          <div class="actions-cell">
-            <button class="small-btn" data-status="${message.id}" data-value="read">Mark read</button>
-            <button class="small-btn" data-status="${message.id}" data-value="resolved">Resolve</button>
-          </div>
-        </article>`).join("") : '<div class="empty">No messages or feedback have been received yet.</div>';
+      $("messageTotal").textContent = messagesCache.length.toString().padStart(2, "0");
+      $("messagesList").innerHTML = messagesCache.length ? messagesCache.map(message => {
+        const isFeedback = message.subject.startsWith("Website feedback ·");
+        const rating = isFeedback ? (message.subject.match(/(\\d)\\/5/) || [])[1] : "";
+        const subject = isFeedback ? "Website feedback" : message.subject;
+        const initial = (message.name || "?").trim().charAt(0).toUpperCase();
+        return `
+          <article class="message-card">
+            <div class="message-card-head">
+              <div class="message-identity">
+                <div class="message-avatar">${safe(initial)}</div>
+                <div class="message-heading">
+                  <div class="message-labels">${isFeedback ? '<span class="message-type">WEBSITE FEEDBACK</span>' : '<span class="message-type support">SUPPORT MESSAGE</span>'}${rating ? `<span class="rating-pill">${rating} / 5 <span aria-hidden="true">★</span></span>` : ""}</div>
+                  <h3>${safe(subject)}</h3>
+                  <div class="message-meta"><strong>${safe(message.name)}</strong><span>${safe(message.email || "No email provided")}</span></div>
+                </div>
+              </div>
+              <div class="message-state"><span class="status-dot ${safe(message.status)}"></span><span class="tag ${message.status === "new" ? "red" : message.status === "resolved" ? "green" : ""}">${safe(message.status)}</span></div>
+            </div>
+            <div class="message-content">${safe(message.message)}</div>
+            <div class="message-card-foot">
+              <span class="message-date">RECEIVED · ${dateText(message.created_at)}</span>
+              <div class="message-actions">
+                ${message.status === "new" ? `<button class="small-btn" data-status="${message.id}" data-value="read">Mark as read</button>` : ""}
+                ${message.status !== "resolved" ? `<button class="small-btn resolve-btn" data-status="${message.id}" data-value="resolved">Resolve message <span aria-hidden="true">→</span></button>` : '<span class="resolved-note">Conversation resolved</span>'}
+              </div>
+            </div>
+          </article>`;
+      }).join("") : '<div class="inbox-empty"><span class="inbox-empty-mark">—</span><h3>Your inbox is clear.</h3><p>New support messages and website feedback will appear here.</p></div>';
       $("messagesList").querySelectorAll("[data-status]").forEach(b => b.addEventListener("click", () => updateMessageStatus(b.dataset.status,b.dataset.value)));
     }
     async function updateMessageStatus(id,status) {
