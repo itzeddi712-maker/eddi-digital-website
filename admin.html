@@ -427,6 +427,7 @@
             <div class="stat"><span>Page views</span><strong id="analyticsViews">—</strong></div>
             <div class="stat"><span>Website download clicks</span><strong id="analyticsClicks">—</strong></div>
             <div class="stat"><span>GitHub APK downloads</span><strong id="githubDownloads">—</strong></div>
+            <div class="stat"><span>Total download activity</span><strong id="combinedDownloads">—</strong></div>
           </div>
           <div class="panel">
             <h2>Application download activity</h2>
@@ -727,11 +728,15 @@
           });
           $("studyHubGithubCount").textContent = value(studyHubDownloads);
           $("cbtGithubCount").textContent = value(cbtDownloads);
-          $("githubDownloads").textContent = value(studyHubDownloads + cbtDownloads);
+          const totalGithubDownloads = studyHubDownloads + cbtDownloads;
+          const totalWebsiteClicks = Number(summary?.total_download_clicks || 0);
+          $("githubDownloads").textContent = value(totalGithubDownloads);
+          $("combinedDownloads").textContent = value(totalWebsiteClicks + totalGithubDownloads);
         } catch (githubError) {
           $("studyHubGithubCount").textContent = "Unavailable";
           $("cbtGithubCount").textContent = "Unavailable";
           $("githubDownloads").textContent = "Unavailable";
+          $("combinedDownloads").textContent = "Unavailable";
           noticeEl.textContent = githubError.message || "GitHub download counts could not be loaded.";
         }
         $("analyticsUpdated").textContent = "Last updated " + new Date().toLocaleString();
