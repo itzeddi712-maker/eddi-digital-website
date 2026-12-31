@@ -433,10 +433,10 @@
             <h2>Application download activity</h2>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Application</th><th>Website clicks</th><th>GitHub APK downloads</th></tr></thead>
+                <thead><tr><th>Application</th><th>Website clicks</th><th>GitHub APK downloads</th><th>Total downloads</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>EDDI STUDY HUB</strong></td><td id="studyHubClickCount">—</td><td id="studyHubGithubCount">—</td></tr>
-                  <tr><td><strong>EDDI STUDY HUB — CBT Edition</strong></td><td id="cbtClickCount">—</td><td id="cbtGithubCount">—</td></tr>
+                  <tr><td><strong>EDDI STUDY HUB</strong></td><td id="studyHubClickCount">—</td><td id="studyHubGithubCount">—</td><td id="studyHubTotalDownloads">—</td></tr>
+                  <tr><td><strong>EDDI STUDY HUB — CBT Edition</strong></td><td id="cbtClickCount">—</td><td id="cbtGithubCount">—</td><td id="cbtTotalDownloads">—</td></tr>
                 </tbody>
               </table>
             </div>
@@ -729,7 +729,11 @@
           $("studyHubGithubCount").textContent = value(studyHubDownloads);
           $("cbtGithubCount").textContent = value(cbtDownloads);
           const totalGithubDownloads = studyHubDownloads + cbtDownloads;
+          const studyHubClicks = Number(summary?.study_hub_download_clicks || 0);
+          const cbtClicks = Number(summary?.cbt_download_clicks || 0);
           const totalWebsiteClicks = Number(summary?.total_download_clicks || 0);
+          $("studyHubTotalDownloads").textContent = value(studyHubClicks + studyHubDownloads);
+          $("cbtTotalDownloads").textContent = value(cbtClicks + cbtDownloads);
           $("githubDownloads").textContent = value(totalGithubDownloads);
           $("combinedDownloads").textContent = value(totalWebsiteClicks + totalGithubDownloads);
         } catch (githubError) {
