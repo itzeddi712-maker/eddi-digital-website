@@ -540,8 +540,8 @@
 </style>
 </head>
 <body>
-  <a class="skip-link" href="#authView">Skip to content</a>
-  <section id="bootView" class="auth-wrap">
+  <a class="skip-link" href="#bootView">Skip to content</a>
+  <section id="bootView" class="auth-wrap" tabindex="-1">
     <div class="auth-card" style="text-align:center">
       <div class="brand" style="justify-content:center"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
       <div class="eyebrow">Private administration</div>
@@ -551,7 +551,7 @@
     </div>
   </section>
   <style>@keyframes adminSpin{to{transform:rotate(360deg)}}</style>
-  <section id="authView" class="auth-wrap hidden" role="main" aria-label="Administrator sign-in">
+  <section id="authView" class="auth-wrap hidden" role="main" aria-label="Administrator sign-in" tabindex="-1">
     <div class="auth-card">
       <div class="brand"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
       <div id="loginPanel">
@@ -608,7 +608,7 @@
         <button class="nav-btn" data-page="announcements"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11M4 20h8"/></svg></span>Announcements</button>
         <button class="nav-btn" data-page="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span>Analytics</button>
       </aside>
-      <main class="main" id="dashboardMain">
+      <main class="main" id="dashboardMain" tabindex="-1">
         <section id="overviewPage">
           <div class="page-head"><div><div class="eyebrow">Workspace</div><h1>Overview</h1><p>Your EDDI DIGITAL administration at a glance.</p></div></div>
           <div class="stats">
