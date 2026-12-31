@@ -515,9 +515,32 @@
     }
     @media(max-width:380px){.inbox-intro{gap:8px;padding:16px}.inbox-total{min-width:62px}.message-meta{gap:4px;flex-direction:column}}
 
-  </style>
+  
+    .skip-link {
+      position: fixed;
+      z-index: 10000;
+      top: 12px;
+      left: 12px;
+      padding: 11px 15px;
+      border: 1px solid rgba(196,176,255,.5);
+      border-radius: 9px;
+      background: #EEE8FF;
+      color: #100C19;
+      font-size: 13px;
+      font-weight: 700;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 2px solid #D1C2FF; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .skip-link { transition: none; }
+    }
+
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#authView">Skip to content</a>
   <section id="bootView" class="auth-wrap">
     <div class="auth-card" style="text-align:center">
       <div class="brand" style="justify-content:center"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
@@ -528,7 +551,7 @@
     </div>
   </section>
   <style>@keyframes adminSpin{to{transform:rotate(360deg)}}</style>
-  <section id="authView" class="auth-wrap hidden">
+  <section id="authView" class="auth-wrap hidden" role="main" aria-label="Administrator sign-in">
     <div class="auth-card">
       <div class="brand"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
       <div id="loginPanel">
@@ -537,7 +560,7 @@
         <p>Sign in with your authorised administrator account.</p>
         <form id="loginForm" class="auth-form">
           <label for="email">Administrator email</label>
-          <input id="email" type="email" value="itzeddi712@gmail.com" autocomplete="username" required>
+          <input id="email" type="email" placeholder="Administrator email" autocomplete="username" required>
           <label for="password">Password</label>
           <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
           <div class="auth-links"><button class="text-btn" id="forgotBtn" type="button">Forgot password?</button></div>
@@ -550,7 +573,7 @@
         <p>We'll send a secure password-reset link to your administrator email.</p>
         <form id="forgotForm" class="auth-form">
           <label for="recoveryEmail">Administrator email</label>
-          <input id="recoveryEmail" type="email" value="itzeddi712@gmail.com" autocomplete="email" required>
+          <input id="recoveryEmail" type="email" placeholder="Administrator email" autocomplete="email" required>
           <button class="btn btn-primary full" id="recoveryBtn" type="submit">Send reset link</button>
         </form>
         <div class="auth-links"><button class="text-btn" id="backToLoginBtn" type="button">Back to sign in</button></div>
@@ -585,7 +608,7 @@
         <button class="nav-btn" data-page="announcements"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11M4 20h8"/></svg></span>Announcements</button>
         <button class="nav-btn" data-page="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span>Analytics</button>
       </aside>
-      <main class="main">
+      <main class="main" id="dashboardMain">
         <section id="overviewPage">
           <div class="page-head"><div><div class="eyebrow">Workspace</div><h1>Overview</h1><p>Your EDDI DIGITAL administration at a glance.</p></div></div>
           <div class="stats">
@@ -615,14 +638,14 @@
             <h2>Application download activity</h2>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Application</th><th>Website clicks</th><th>GitHub APK downloads</th><th>Total downloads</th></tr></thead>
+                <thead><tr><th>Application</th><th>Website clicks</th><th>GitHub APK downloads</th><th>Combined activity</th></tr></thead>
                 <tbody>
                   <tr><td><strong>EDDI STUDY HUB</strong></td><td id="studyHubClickCount">—</td><td id="studyHubGithubCount">—</td><td id="studyHubTotalDownloads">—</td></tr>
                   <tr><td><strong>EDDI STUDY HUB — CBT Edition</strong></td><td id="cbtClickCount">—</td><td id="cbtGithubCount">—</td><td id="cbtTotalDownloads">—</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="muted" style="font-size:11px;margin-top:14px">Website clicks count people who pressed a download link. GitHub APK downloads count file download requests across published releases. Neither figure confirms an installation or identifies a unique downloader.</p>
+            <p class="muted" style="font-size:11px;margin-top:14px">Website clicks count people who pressed a download link. GitHub APK downloads count file download requests across published releases. Combined activity adds these two measures, so one person may appear in both. Neither figure confirms an installation or identifies a unique downloader.</p>
           </div>
           <div class="panel">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -726,8 +749,8 @@
       $("authNotice").textContent = message;
       $("authNotice").className = "notice " + type;
     }
-    function showAuth() { bootView.classList.add("hidden"); authView.classList.remove("hidden"); dashboardView.classList.add("hidden"); }
-    function showDashboard() { bootView.classList.add("hidden"); authView.classList.add("hidden"); dashboardView.classList.remove("hidden"); $("signedInEmail").textContent = currentUser?.email || ""; }
+    function showAuth() { bootView.classList.add("hidden"); authView.classList.remove("hidden"); dashboardView.classList.add("hidden"); document.querySelector(".skip-link").setAttribute("href", "#authView"); }
+    function showDashboard() { bootView.classList.add("hidden"); authView.classList.add("hidden"); dashboardView.classList.remove("hidden"); document.querySelector(".skip-link").setAttribute("href", "#dashboardMain"); $("signedInEmail").textContent = currentUser?.email || ""; }
     function safe(value = "") {
       return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
