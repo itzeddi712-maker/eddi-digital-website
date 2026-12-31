@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090D">
+  <meta name="theme-color" content="#08080C">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%2309090D'/%3E%3Crect x='2' y='2' width='96' height='96' rx='21' fill='none' stroke='%239872E8' stroke-width='2'/%3E%3Cpath d='M69 25H31V75H69V65H43V55H64V45H43V35H69Z' fill='%239872E8'/%3E%3C/svg%3E">
   <meta name="robots" content="noindex, nofollow">
   <title>EDDI DIGITAL — Admin</title>
@@ -409,7 +409,50 @@
     @media(prefers-reduced-motion:reduce) {
       .stat:hover { transform: none; }
     }
-\n  </style>
+\n  
+    /* Shared EDDI DIGITAL palette — aligned with the About page */
+    :root {
+      --bg: #08080C;
+      --panel: #12121A;
+      --panel2: #1B1A25;
+      --panel3: #242232;
+      --purple: #A78BFA;
+      --purple2: #7C5CC4;
+      --white: #F7F5FC;
+      --muted: #A7A3B4;
+      --border: rgba(190,176,230,.13);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(124,92,196,.14), transparent 45%),
+        var(--bg);
+    }
+    .topbar { background: rgba(8,8,12,.94); border-bottom-color: var(--border); }
+    .sidebar, .stat, .panel, .auth-card {
+      background: linear-gradient(150deg, rgba(29,27,40,.96), rgba(17,17,25,.98));
+      border-color: var(--border);
+    }
+    .logo, .admin-logo {
+      background: linear-gradient(145deg, rgba(167,139,250,.2), rgba(124,92,196,.06));
+      border-color: rgba(167,139,250,.55);
+      color: #D1C2FF;
+    }
+    .eyebrow, .text-btn { color: #C4B2FF; }
+    .nav-btn.active {
+      background: linear-gradient(100deg, rgba(167,139,250,.18), rgba(167,139,250,.07));
+      border-color: rgba(180,155,255,.28);
+      color: #D8CCFF;
+    }
+    .btn-primary {
+      background: linear-gradient(120deg, #C4B0FF 0%, #A78BFA 52%, #8F70DE 100%);
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(196,176,255,.72);
+      box-shadow: 0 0 0 3px rgba(167,139,250,.09);
+    }
+    :focus-visible { outline-color: #D1C2FF; outline-offset: 3px; }
+
+  </style>
 </head>
 <body>
   <section id="authView" class="auth-wrap">
