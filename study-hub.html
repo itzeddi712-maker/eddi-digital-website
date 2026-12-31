@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%2309090D'/%3E%3Crect x='2' y='2' width='96' height='96' rx='21' fill='none' stroke='%239872E8' stroke-width='2'/%3E%3Cpath d='M69 25H31V75H69V65H43V55H64V45H43V35H69Z' fill='%239872E8'/%3E%3C/svg%3E">
+<title>EDDI STUDY HUB | Digital Learning Application</title>
+<meta name="description" content="Explore EDDI STUDY HUB, an Android learning companion with course materials, notes, PDFs, quizzes, revision tools and progress tracking.">
+<meta name="author" content="EDDI DIGITAL">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eddi-digital-website.vercel.app/study-hub.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="EDDI DIGITAL">
+<meta property="og:title" content="EDDI STUDY HUB | EDDI DIGITAL">
+<meta property="og:description" content="Explore EDDI STUDY HUB, an Android learning companion with course materials, notes, PDFs, quizzes, revision tools and progress tracking.">
+<meta property="og:url" content="https://eddi-digital-website.vercel.app/study-hub.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EDDI STUDY HUB | EDDI DIGITAL">
+<meta name="twitter:description" content="Explore EDDI STUDY HUB, an Android learning companion with course materials, notes, PDFs, quizzes, revision tools and progress tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080C;--panel:#12121A;--panel2:#1B1A25;--text:#F7F5FC;--muted:#A7A3B4;--accent:#A78BFA;--border:rgba(190,176,230,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:15px/1.75 Inter,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{width:min(1080px,90%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,8,12,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font:700 15px 'Space Grotesk',sans-serif;letter-spacing:1.1px}
+.mark{width:38px;height:38px;border:1px solid rgba(167,139,250,.55);border-radius:12px;display:grid;place-items:center;color:#D1C2FF;background:linear-gradient(145deg,rgba(167,139,250,.2),rgba(124,92,196,.06));font:700 22px 'Space Grotesk',sans-serif}
+.nav-links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:12px}
+.nav-links a:hover,.back:hover{color:#D1C2FF}
+.back{color:var(--muted);font-size:12px}
+.hero{padding:94px 0 78px;position:relative;isolation:isolate;text-align:center}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(760px,95vw);height:360px;left:50%;top:-100px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(167,139,250,.17),transparent 68%);filter:blur(15px)}
+.eyebrow{display:inline-block;color:#C5B4FF;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:2.7px;margin-bottom:18px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.18}
+h1{font-size:clamp(39px,7vw,68px);letter-spacing:-2.8px;font-weight:700;max-width:900px;margin:0 auto 16px}
+h1 span{background:linear-gradient(100deg,#D1C2FF,#A78BFA,#EEE8FF);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:15px}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:0 22px;border-radius:10px;font-size:12px;font-weight:700;transition:transform .2s,box-shadow .2s,border-color .2s}
+.primary{background:linear-gradient(125deg,#C4B0FF,#9878E8);color:#100C19;box-shadow:0 8px 24px rgba(145,112,228,.17)}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(145,112,228,.25)}
+.secondary{border:1px solid var(--border);color:var(--text)}
+.secondary:hover{border-color:rgba(196,176,255,.5)}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:27px}
+.meta span{border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.025);padding:6px 12px;color:#C5C0D0;font-size:10px;letter-spacing:.3px}
+.section{padding:76px 0}
+.section-head{max-width:650px;margin-bottom:30px}
+.section-head h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.3px;margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:14px}
+.overview{display:grid;grid-template-columns:1fr .8fr;gap:45px;align-items:center}
+.overview-copy p{color:var(--muted);font-size:14px;margin-top:14px}
+.overview-panel{padding:32px;border:1px solid var(--border);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(167,139,250,.14),transparent 50%),linear-gradient(145deg,#1B1A26,#111119)}
+.panel-label{color:#C5B4FF;text-transform:uppercase;font-size:10px;letter-spacing:2px;font-weight:700}
+.overview-panel h3{font-size:22px;margin:14px 0}
+.overview-panel p{color:var(--muted);font-size:13px}
+.features{background:#0C0C12;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-card{position:relative;padding:25px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(150deg,rgba(29,27,40,.96),rgba(17,17,25,.98));min-height:175px}
+.feature-index{color:#BFAAFF;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:1.8px}
+.feature-card h3{font-size:17px;margin:15px 0 9px}
+.feature-card p{color:var(--muted);font-size:12px;line-height:1.8}
+.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.subject{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:16px;color:#E4DDF2;font-size:12px;font-weight:600}
+.download{padding:65px 0}
+.download-box{padding:42px;border:1px solid rgba(167,139,250,.22);border-radius:20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(167,139,250,.15),transparent 65%),linear-gradient(145deg,#211B30,#111119)}
+.download-box h2{font-size:clamp(27px,4vw,38px);margin-bottom:10px}
+.download-box p{color:var(--muted);font-size:13px;max-width:570px;margin:0 auto 22px}
+.small-note{font-size:11px!important;margin:16px auto 0!important}
+.more{padding:30px 0 70px;text-align:center;color:var(--muted);font-size:12px}
+.more a{color:#C5B4FF;font-weight:700}
+footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:11px}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer strong{color:#C5B4FF}
+@media(max-width:760px){.nav{min-height:65px}.nav-links{gap:13px;font-size:10px}.hero{padding:75px 0 60px}h1{letter-spacing:-1.8px}.section{padding:60px 0}.overview{grid-template-columns:1fr;gap:22px}.feature-grid{grid-template-columns:1fr 1fr}.subject-grid{grid-template-columns:1fr 1fr}.download-box{padding:34px 22px}}
+@media(max-width:480px){.brand{font-size:13px}.nav-links a:nth-child(2){display:none}.feature-grid{grid-template-columns:1fr}.subject-grid{grid-template-columns:1fr 1fr}.feature-card{min-height:auto}.hero p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="container nav"><a class="brand" href="index.html" aria-label="EDDI DIGITAL home"><span class="mark">E</span><span>EDDI DIGITAL</span></a><div class="nav-links"><a href="index.html#products">Products</a><a href="index.html#downloads">Downloads</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></div><a class="back" href="index.html#downloads">← All apps</a></nav></header>
+<main>
+<section class="hero"><div class="container"><span class="eyebrow">EDDI DIGITAL / LEARNING</span><h1>EDDI STUDY HUB<br><span>A more organised study experience.</span></h1><p>A digital learning companion designed to bring study materials and useful revision tools together in one place.</p><div class="hero-actions"><a class="button primary" href="#download">Download for Android</a><a class="button secondary" href="index.html#products">Explore EDDI DIGITAL</a></div><div class="meta"><span>Android APK</span><span>Version 1.0.1</span><span>37.6 MB</span></div></div></section>
+<section class="section"><div class="container overview"><div class="overview-copy"><span class="eyebrow">Product overview</span><div class="section-head"><h2>EDDI STUDY HUB.</h2></div><p>EDDI STUDY HUB brings together learning resources and study tools in one Android application. It is designed to help students access course materials, revise topics and keep track of their learning activity without making the experience feel complicated.</p><p>Built as part of the EDDI DIGITAL product ecosystem, with a focus on practical use and a straightforward experience.</p></div><aside class="overview-panel"><span class="panel-label">EDDI DIGITAL / APPLICATION</span><h3>EDDI STUDY HUB</h3><p>A general-purpose study companion for organising learning resources, revision and study activity.</p></aside></div></section>
+<section class="section features"><div class="container"><div class="section-head"><span class="eyebrow">What it offers</span><h2>Designed around the task.</h2><p>Explore the main tools and experience included in this edition.</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-index">01</span><h3>Course materials</h3><p>Keep your learning resources organised by course, with access to notes and PDF materials.</p></article>
+<article class="feature-card"><span class="feature-index">02</span><h3>Quizzes and revision</h3><p>Use quizzes and revision tools to reinforce topics and check your understanding.</p></article>
+<article class="feature-card"><span class="feature-index">03</span><h3>Flashcards</h3><p>Review key information with a focused flashcard experience.</p></article>
+<article class="feature-card"><span class="feature-index">04</span><h3>Progress overview</h3><p>See learning activity and performance information to help guide your revision.</p></article>
+<article class="feature-card"><span class="feature-index">05</span><h3>Study planning</h3><p>Use calendar and study organisation tools to keep learning tasks in view.</p></article>
+<article class="feature-card"><span class="feature-index">06</span><h3>Local progress and backup</h3><p>Keep track of your progress on your device, with backup options available in the app.</p></article></div></div></section>
+
+<section class="download" id="download"><div class="container"><div class="download-box"><span class="eyebrow">Get the app</span><h2>Ready to get started?</h2><p>Download the Android APK. Check the version and file size above before installing.</p><a class="button primary" href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.1/EDDI.STUDY.HUB-v1.0.1.apk">Download EDDI STUDY HUB</a><p class="small-note">Android APK · Version 1.0.1 · 37.6 MB. Your device may ask you to allow installation from your browser.</p></div></div></section>
+<div class="container more">Looking for the other edition? <a href="study-hub-cbt.html">EDDI STUDY HUB — CBT Edition</a>.</div>
+</main>
+<footer><div class="container footer"><span>© <span id="year"></span> EDDI DIGITAL. All rights reserved.</span><span>Technology, made useful. <strong>運命</strong></span></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body></html>
