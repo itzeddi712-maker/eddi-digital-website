@@ -35,6 +35,10 @@
     .btn-secondary{background:var(--panel2);color:var(--white);border:1px solid var(--border)}
     .btn-danger{background:rgba(227,108,120,.13);color:#ff9ba4;border:1px solid rgba(227,108,120,.25)}
     .btn:disabled{opacity:.5;cursor:not-allowed}.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.auth-links{display:flex;justify-content:flex-end;margin-top:11px}.text-btn{background:none;border:0;color:#C5B5FF;font-size:12px;font-weight:600;padding:3px 0}.text-btn:hover{text-decoration:underline}.auth-form{margin-top:5px}.auth-card .brand{margin-bottom:30px}.auth-card .eyebrow{margin-bottom:3px}.auth-card h1{letter-spacing:-.7px}.auth-mark{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:22px;text-align:center}.nav-icon{width:17px;height:17px;display:inline-grid;place-items:center;color:currentColor;flex:none}.nav-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.brand .logo svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .admin-logo{position:relative;isolation:isolate;overflow:hidden;border-radius:13px!important;background:linear-gradient(145deg,#211A35,#100F18)!important;border:1px solid rgba(180,155,255,.72)!important;box-shadow:inset 0 1px rgba(255,255,255,.1),0 7px 22px rgba(124,92,196,.16)!important}
+    .admin-logo::before{content:"";position:absolute;inset:4px;border:1px solid rgba(180,155,255,.2);border-radius:9px;pointer-events:none}
+    .admin-logo svg{position:relative;z-index:1;width:24px!important;height:24px!important;stroke:#D8CCFF!important;stroke-width:2.5!important}
+    .admin-logo .logo-dot{position:absolute;right:5px;bottom:5px;width:5px;height:5px;border-radius:50%;background:#B49BFF;box-shadow:0 0 8px rgba(180,155,255,.65)}
     .full{width:100%;margin-top:18px}
     .notice{font-size:12px;margin-top:14px;min-height:20px;color:var(--muted)}
     .notice.error{color:#ff9ba4}.notice.success{color:var(--green)}
@@ -350,7 +354,7 @@
 <body>
   <section id="authView" class="auth-wrap">
     <div class="auth-card">
-      <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6h7a5 5 0 0 1 0 10H5"/><path d="M15 18h4"/></svg></span><span>EDDI DIGITAL</span></div>
+      <div class="brand"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
       <div id="loginPanel">
         <div class="eyebrow">Private administration</div>
         <h1>Welcome back.</h1>
@@ -394,7 +398,7 @@
 
   <section id="dashboardView" class="shell hidden">
     <header class="topbar">
-      <div class="brand"><span class="logo">E</span><span>EDDI DIGITAL</span></div>
+      <div class="brand"><span class="logo admin-logo" aria-label="EDDI administrator mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5H7V19H17M7 12H15"/></svg><span class="logo-dot"></span></span><span>EDDI DIGITAL</span></div>
       <div class="top-actions"><span id="signedInEmail"></span><button class="btn btn-secondary" id="signOutBtn">Sign out</button></div>
     </header>
     <div class="layout">
