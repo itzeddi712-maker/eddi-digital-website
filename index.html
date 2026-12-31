@@ -1147,11 +1147,10 @@
 
 <script>
 (function () {
-  const cards = document.querySelectorAll(".service-card, .product-card, .app-download-card, .panel, .pillar");
+  const cards = document.querySelectorAll(".service-card, .product-card, .app-download-card, .panel, .pillar, .about-panel");
   cards.forEach((card) => {
     const heading = card.querySelector("h3");
-    if (!heading) return;
-    const title = heading.textContent.trim();
+    const title = heading ? heading.textContent.trim() : "EDDI DIGITAL";
     card.classList.add("is-tappable");
     card.setAttribute("role", "link");
     card.setAttribute("tabindex", "0");
