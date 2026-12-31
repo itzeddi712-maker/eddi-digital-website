@@ -1097,6 +1097,18 @@
     .contact-topics span { border-color: rgba(190,176,230,.18); color: #D1CADD; }
     :focus-visible { outline-color: #D1C2FF; }
 
+  
+    .site-faq{background:#0C0C12;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .site-faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .site-faq-grid details{padding:22px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(145deg,#1B1A25,#12121A)}
+    .site-faq-grid summary{cursor:pointer;list-style:none;font-size:14px;font-weight:700;padding-right:24px;position:relative}
+    .site-faq-grid summary::-webkit-details-marker{display:none}
+    .site-faq-grid summary:after{content:'+';position:absolute;right:0;color:#C4B2FF;font-size:19px;font-weight:400;top:-3px}
+    .site-faq-grid details[open] summary:after{content:'−'}
+    .site-faq-grid p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:13px}
+    .site-faq-grid a{display:inline-block;color:#C4B2FF;font-size:12px;font-weight:700;margin:12px 12px 0 0}
+    @media(max-width:760px){.site-faq-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 
@@ -1347,6 +1359,19 @@
             Android APK downloads. Installation may require permission
             to install apps from your browser.
           </p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="faq" class="site-faq">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">A few things worth knowing</p><h2>Questions, answered.</h2><p>Quick information about EDDI DIGITAL, our applications and getting support.</p></div>
+        <div class="site-faq-grid">
+          <details><summary>What does EDDI DIGITAL do?</summary><p>EDDI DIGITAL explores and develops websites, applications and practical software solutions.</p></details>
+          <details><summary>Which applications are currently available?</summary><p>EDDI STUDY HUB and EDDI STUDY HUB — CBT Edition are currently listed for Android. Visit each product page for features and download details.</p><a href="study-hub.html">EDDI STUDY HUB ↗</a><a href="study-hub-cbt.html">CBT Edition ↗</a></details>
+          <details><summary>How do I download an application?</summary><p>Open the app's product page, review its version and file size, then use the official download link.</p></details>
+          <details><summary>How can I contact EDDI DIGITAL?</summary><p>For project enquiries, product questions or collaborations, use the WhatsApp contact link on this website.</p><a href="https://wa.me/2348148916604" target="_blank" rel="noopener noreferrer">Continue on WhatsApp ↗</a></details>
         </div>
       </div>
     </section>
