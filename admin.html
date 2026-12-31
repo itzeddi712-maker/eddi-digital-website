@@ -491,6 +491,8 @@
     .message-actions{display:flex;align-items:center;gap:8px}
     .message-actions .small-btn{padding:7px 10px}
     .resolve-btn{color:#D6C9FF;border-color:rgba(167,139,250,.24)}
+    .delete-message-btn{color:#F09AA3;border-color:rgba(240,128,140,.24);background:rgba(240,128,140,.06)}
+    .delete-message-btn:hover{border-color:rgba(240,128,140,.5);background:rgba(240,128,140,.12)}
     .resolved-note{font:600 10px Inter,sans-serif;color:#B9A9E7}
     .inbox-empty{padding:48px 20px;text-align:center;border:1px dashed rgba(190,176,230,.2);border-radius:15px;background:rgba(255,255,255,.015)}
     .inbox-empty-mark{display:block;color:#A78BFA;font:300 28px "Space Grotesk",sans-serif;margin-bottom:8px}
@@ -1004,11 +1006,29 @@
               <div class="message-actions">
                 ${message.status === "new" ? `<button class="small-btn" data-status="${message.id}" data-value="read">Mark as read</button>` : ""}
                 ${message.status !== "resolved" ? `<button class="small-btn resolve-btn" data-status="${message.id}" data-value="resolved">Resolve message <span aria-hidden="true">→</span></button>` : '<span class="resolved-note">Conversation resolved</span>'}
+                <button class="small-btn delete-message-btn" data-delete-message="${message.id}" type="button">Delete</button>
               </div>
             </div>
           </article>`;
       }).join("") : '<div class="inbox-empty"><span class="inbox-empty-mark">—</span><h3>Your inbox is clear.</h3><p>New support messages and website feedback will appear here.</p></div>';
       $("messagesList").querySelectorAll("[data-status]").forEach(b => b.addEventListener("click", () => updateMessageStatus(b.dataset.status,b.dataset.value)));
+      $("messagesList").querySelectorAll("[data-delete-message]").forEach(b => b.addEventListener("click", () => deleteMessage(b.dataset.deleteMessage)));
+    }
+    async function deleteMessage(id) {
+      const message = messagesCache.find(item => item.id === id);
+      if (!message) return;
+      if (!window.confirm("Delete the message from " + (message.name || "this sender") + "? This cannot be undone.")) return;
+      try {
+        const { data, error } = await supabase.from("contact_messages").delete().eq("id", id).select("id").maybeSingle();
+        if (error) throw error;
+        if (!data) throw new Error("The message was not deleted. Check administrator access and try again.");
+        await loadMessages();
+        updateStats();
+        renderRecentMessages();
+        notice("Message permanently deleted.", "success");
+      } catch (error) {
+        notice(error.message || "Could not delete this message.", "error");
+      }
     }
     async function updateMessageStatus(id,status) {
       const {error} = await supabase.from("contact_messages").update({status}).eq("id",id);
