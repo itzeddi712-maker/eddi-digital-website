@@ -982,7 +982,7 @@
       $("messageTotal").textContent = messagesCache.length.toString().padStart(2, "0");
       $("messagesList").innerHTML = messagesCache.length ? messagesCache.map(message => {
         const isFeedback = message.subject.startsWith("Website feedback ·");
-        const rating = isFeedback ? (message.subject.match(/(\\d)\\/5/) || [])[1] : "";
+        const rating = isFeedback ? ((message.subject.split("·")[1] || "").trim().split("/")[0]) : "";
         const subject = isFeedback ? "Website feedback" : message.subject;
         const initial = (message.name || "?").trim().charAt(0).toUpperCase();
         return `
