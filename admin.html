@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#08080C;--panel:#12121A;--panel2:#1B1A25;--panel3:#242232;--purple:#A78BFA;--purple2:#7C5CC4;--white:#F7F5FC;--muted:#A7A3B4;--border:rgba(190,176,230,.13);--red:#F0808C;--green:#8CCDB0;--shadow:0 24px 70px rgba(0,0,0,.34)}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -314,6 +315,18 @@
     }
     .auth-card h1 { font-weight:700;letter-spacing:-1px; }
     .auth-mark { letter-spacing:2.2px; }
+    /* Refined administrator sign-in typography */
+    .auth-card{font-family:"Space Grotesk",Inter,sans-serif}
+    .auth-card .brand{font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:700;letter-spacing:2px}
+    .auth-card .eyebrow{font-family:"Space Grotesk",sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;color:#C4B2FF}
+    .auth-card h1{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:600;letter-spacing:-1.6px;line-height:1.12;margin:13px 0 12px}
+    .auth-card>p,.auth-card #loginPanel>p,.auth-card #forgotPanel>p,.auth-card #resetPanel>p{font-family:Inter,sans-serif;font-size:12px;line-height:1.8;letter-spacing:.05px;color:#B6B1C3}
+    .auth-card label{font-family:"Space Grotesk",sans-serif;font-size:11px;font-weight:600;letter-spacing:.25px;color:#C2BDCE}
+    .auth-card input{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.1px}
+    .auth-card .text-btn{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.1px}
+    .auth-card .btn{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;letter-spacing:.15px}
+    .auth-card .auth-mark{font-family:"Space Grotesk",sans-serif;font-size:9px;font-weight:600;letter-spacing:2.1px;color:#8F899F}
+    @media(max-width:560px){.auth-card h1{font-size:31px}}
     @media(max-width:850px) {
       .layout { grid-template-columns:1fr; }
       .sidebar {
