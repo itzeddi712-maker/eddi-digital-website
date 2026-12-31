@@ -452,7 +452,10 @@
     }
     :focus-visible { outline-color: #D1C2FF; outline-offset: 3px; }
 
-  </style>
+  
+    .stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+    @media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    </style>
 </head>
 <body>
   <section id="authView" class="auth-wrap">
@@ -925,7 +928,7 @@
             <button class="small-btn" data-status="${message.id}" data-value="read">Mark read</button>
             <button class="small-btn" data-status="${message.id}" data-value="resolved">Resolve</button>
           </div>
-        </article>`).join("") : '<div class="empty">No contact messages yet. Messages submitted through a website contact form will appear here.</div>';
+        </article>`).join("") : '<div class="empty">No messages or feedback have been received yet.</div>';
       $("messagesList").querySelectorAll("[data-status]").forEach(b => b.addEventListener("click", () => updateMessageStatus(b.dataset.status,b.dataset.value)));
     }
     async function updateMessageStatus(id,status) {
@@ -934,7 +937,7 @@
     }
     function renderRecentMessages() {
       const recent = messagesCache.slice(0,4);
-      $("recentMessages").innerHTML = recent.length ? recent.map(m => `<div class="message-card"><div class="message-top"><strong style="font-size:12px">${safe(m.subject)}</strong><span class="tag ${m.subject.startsWith("Website feedback ·")?"":""} ${m.status==="new"?"red":""}">${safe(m.status)}</span></div><div class="message-meta">${safe(m.name)} · ${dateText(m.created_at)}</div></div>`).join("") : "No contact messages yet.";
+      $("recentMessages").innerHTML = recent.length ? recent.map(m => `<div class="message-card"><div class="message-top"><strong style="font-size:12px">${safe(m.subject)}</strong>${m.subject.startsWith("Website feedback ·") ? '<span class="tag">FEEDBACK</span>' : ""}<span class="tag ${m.status==="new"?"red":""}">${safe(m.status)}</span></div><div class="message-meta">${safe(m.name)} · ${dateText(m.created_at)}</div></div>`).join("") : "No messages or feedback yet.";
     }
 
     async function loadAnnouncements() {
