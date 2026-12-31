@@ -693,6 +693,75 @@
         animation-duration: .01ms !important;
       }
     }
+  
+    /* EDDI DIGITAL executive visual system */
+    :root {
+      --bg: #08080C;
+      --surface: #12121A;
+      --surface-light: #1B1A25;
+      --purple: #A78BFA;
+      --white: #F7F5FC;
+      --muted: #A7A3B4;
+      --border: rgba(190,176,230,.13);
+    }
+    body { font-family: Inter, sans-serif; letter-spacing: -.12px; }
+    h1, h2, h3, .brand, .about-panel .big-e {
+      font-family: Poppins, sans-serif;
+    }
+    h1, h2 { font-weight: 700; }
+    header { background: rgba(8,8,12,.94); border-bottom-color: var(--border); }
+    .logo {
+      background: linear-gradient(145deg, rgba(167,139,250,.18), rgba(124,92,196,.06));
+      border-color: rgba(167,139,250,.55);
+      color: #C7B7FF;
+      box-shadow: inset 0 1px rgba(255,255,255,.08);
+    }
+    .nav-links { font-weight: 500; letter-spacing: .1px; }
+    .nav-contact { border-color: rgba(167,139,250,.55); }
+    .hero::before { background: rgba(167,139,250,.10); }
+    .eyebrow { color: #B9A5F5; letter-spacing: 2.5px; }
+    h1 { font-weight: 700; letter-spacing: -3.5px; line-height: 1.12; }
+    h1 span { color: #B49BFF; }
+    .hero-description { max-width: 590px; line-height: 1.8; }
+    .button { border-radius: 9px; letter-spacing: .05px; }
+    .button-primary, .app-download-button {
+      background: linear-gradient(135deg, #B49BFF, #9271E4);
+      color: #100C19;
+    }
+    section { scroll-margin-top: 85px; }
+    .section-heading h2 { font-weight: 650; letter-spacing: -1.8px; }
+    .about-panel, .app-download-card {
+      background: linear-gradient(150deg, rgba(29,27,40,.96), rgba(17,17,25,.98));
+      border-color: var(--border);
+      box-shadow: 0 18px 48px rgba(0,0,0,.12);
+    }
+    .service-card, .product-card {
+      background: linear-gradient(150deg, rgba(25,24,34,.98), rgba(17,17,25,.98));
+      border-color: var(--border);
+    }
+    .service-card:hover, .product-card:hover, .app-download-card:hover {
+      border-color: rgba(180,155,255,.42);
+      box-shadow: 0 16px 38px rgba(0,0,0,.18);
+    }
+    .services { background: #0C0C12; }
+    .service-icon {
+      color: #D1C2FF;
+      background: rgba(167,139,250,.10);
+      border-color: rgba(167,139,250,.22);
+      box-shadow: none;
+    }
+    .service-icon svg { filter: none; }
+    .contact-panel {
+      background: linear-gradient(145deg, rgba(38,32,54,.88), rgba(17,17,25,.98));
+      border-color: rgba(167,139,250,.22);
+      box-shadow: 0 22px 60px rgba(0,0,0,.18);
+    }
+    footer { border-top-color: var(--border); }
+    @media (max-width: 760px) {
+      h1 { letter-spacing: -2.2px; }
+      .nav-links { background: rgba(18,18,26,.98); }
+    }
+
   </style>
 </head>
 
