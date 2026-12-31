@@ -1109,6 +1109,27 @@
     .site-faq-grid a{display:inline-block;color:#C4B2FF;font-size:12px;font-weight:700;margin:12px 12px 0 0}
     @media(max-width:760px){.site-faq-grid{grid-template-columns:1fr}}
 
+  
+    .site-feedback{background:linear-gradient(145deg,rgba(27,26,37,.72),rgba(8,8,12,.98));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .feedback-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:start}
+    .feedback-intro h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-1.3px;margin:12px 0}
+    .feedback-intro>p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.9}
+    .feedback-private{display:inline-block;margin-top:22px;padding:7px 10px;border:1px solid rgba(167,139,250,.2);border-radius:6px;color:#CBBEFF;font-size:9px;font-weight:700;letter-spacing:1.2px}
+    .feedback-form{padding:24px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(150deg,rgba(29,27,40,.96),rgba(17,17,25,.98))}
+    .feedback-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .feedback-form label{display:block;color:#C2BDCE;font-size:11px;font-weight:700;margin:0 0 7px}
+    .feedback-form input,.feedback-form select,.feedback-form textarea{width:100%;background:#0B0B12;color:#F7F5FC;border:1px solid var(--border);border-radius:9px;padding:12px;font:12px Inter,sans-serif}
+    .feedback-form textarea{min-height:120px;resize:vertical;margin-bottom:16px}
+    .feedback-form .feedback-fields+label{margin-top:17px}
+    .feedback-form input:focus,.feedback-form select:focus,.feedback-form textarea:focus{outline:2px solid #D1C2FF;outline-offset:2px}
+    .feedback-submit{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .feedback-submit>span{color:var(--muted);font-size:10px;line-height:1.6;max-width:270px}
+    .feedback-submit button{border:0;cursor:pointer}
+    .feedback-submit button:disabled{opacity:.6;cursor:wait}
+    .feedback-trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    @media(max-width:760px){.feedback-layout{grid-template-columns:1fr;gap:24px}.feedback-form{padding:18px}}
+    @media(max-width:480px){.feedback-fields{grid-template-columns:1fr}}
+
   </style>
 </head>
 
@@ -1376,6 +1397,19 @@
       </div>
     </section>
 
+
+    <section id="feedback" class="site-feedback">
+      <div class="container feedback-layout">
+        <div class="feedback-intro"><p class="eyebrow">Help us improve</p><h2>Your feedback matters.</h2><p>Tell us what you think about the website or your experience with an EDDI DIGITAL application. Feedback is sent privately to the EDDI DIGITAL team.</p><span class="feedback-private">PRIVATE FEEDBACK · NOT PUBLISHED PUBLICLY</span></div>
+        <form id="feedbackForm" class="feedback-form">
+          <div class="feedback-fields"><div><label for="feedbackName">Your name</label><input id="feedbackName" name="name" maxlength="100" required autocomplete="name" placeholder="Enter your name"></div><div><label for="feedbackRating">Your experience</label><select id="feedbackRating" name="rating" required><option value="5">Excellent · 5/5</option><option value="4">Good · 4/5</option><option value="3">Average · 3/5</option><option value="2">Could be better · 2/5</option><option value="1">Poor · 1/5</option></select></div></div>
+          <label for="feedbackMessage">Your feedback</label><textarea id="feedbackMessage" name="message" maxlength="1200" minlength="8" required placeholder="Share your experience or tell us what we could improve."></textarea>
+          <div class="feedback-submit"><span id="feedbackStatus" role="status" aria-live="polite">Please keep feedback respectful and avoid sharing private information.</span><button class="button button-primary" type="submit">Send feedback <span aria-hidden="true">↗</span></button></div>
+          <div class="feedback-trap" aria-hidden="true"><label for="feedbackWebsite">Leave this field empty</label><input id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        </form>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="container">
         <div class="contact-panel">
@@ -1449,6 +1483,40 @@
     recordAnalytics("page_view").then(({ error }) => {
       if (error) console.warn("Website analytics could not be recorded.", error);
     });
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    feedbackForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("feedbackStatus");
+      const submit = feedbackForm.querySelector('button[type="submit"]');
+      const name = document.getElementById("feedbackName").value.trim();
+      const rating = document.getElementById("feedbackRating").value;
+      const message = document.getElementById("feedbackMessage").value.trim();
+      if (document.getElementById("feedbackWebsite").value) return;
+      if (name.length < 1 || name.length > 100 || message.length < 8 || message.length > 1200) {
+        status.textContent = "Please check your name and feedback, then try again.";
+        return;
+      }
+      submit.disabled = true;
+      status.textContent = "Sending your feedback…";
+      try {
+        const { error } = await analyticsClient.from("contact_messages").insert({
+          name,
+          email: null,
+          subject: "Website feedback · " + rating + "/5",
+          message
+        });
+        if (error) throw error;
+        feedbackForm.reset();
+        status.textContent = "Thank you. Your feedback has been sent privately to EDDI DIGITAL.";
+      } catch (error) {
+        console.warn("Feedback could not be submitted.", error);
+        status.textContent = "Your feedback could not be sent right now. Please try again later.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
     document.querySelectorAll("[data-app-slug]").forEach((link) => {
       link.addEventListener("click", async (event) => {
         event.preventDefault();
