@@ -170,6 +170,13 @@ h1 span{background:linear-gradient(100deg,#D1C2FF,#A78BFA,#EEE8FF);background-cl
   .hero .container > * { opacity: 1; animation: none !important; }
   .motion-ready .motion-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+@media(max-width:560px){
+  .nav{flex-wrap:wrap;padding:12px 0;row-gap:10px}
+  .nav-links{order:3;width:100%;justify-content:space-between;gap:10px;font-size:11px}
+  .back{margin-left:auto}
+}
+
 </style>
 </head>
 <body>
@@ -188,7 +195,7 @@ h1 span{background:linear-gradient(100deg,#D1C2FF,#A78BFA,#EEE8FF);background-cl
 
 <section class="section guide"><div class="container"><div class="section-head"><span class="eyebrow">Getting started</span><h2>From download to first use.</h2><p>A simple guide to getting the application onto your Android device.</p></div><div class="guide-grid"><article class="guide-step"><span>01</span><h3>Download</h3><p>Use the official download button on this page to get the latest listed APK from the EDDI DIGITAL GitHub release.</p></article><article class="guide-step"><span>02</span><h3>Install</h3><p>Open the downloaded APK on your Android device and follow the installation prompts shown by your device.</p></article><article class="guide-step"><span>03</span><h3>Get started</h3><p>Open the app and explore its tools. Keep the app updated by checking the official release page for newer versions.</p></article></div><div class="release-row"><div><span class="panel-label">Current listed release</span><strong>Version 1.0.1</strong><p>Check the official release page for the latest files and release information.</p></div><a class="button secondary" href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">View GitHub release ↗</a></div></div></section>
 <section class="section faq-section" id="faq"><div class="container faq-layout"><div class="section-head"><span class="eyebrow">Support</span><h2>Frequently asked questions.</h2><p>Quick answers about the application, installation and support.</p><a class="button secondary support-link" href="https://wa.me/2348148916604?text=Hello%20EDDI%20DIGITAL%2C%20I%20need%20help%20with%20EDDI%20STUDY%20HUB." target="_blank" rel="noopener noreferrer">Ask us on WhatsApp ↗</a></div><div class="faq-list"><details class="faq-item"><summary>What is EDDI STUDY HUB?</summary><p>It is an Android learning companion that brings course materials, notes, PDFs, quizzes, revision tools, flashcards and study organisation features together.</p></details><details class="faq-item"><summary>Is it the same as the CBT Edition?</summary><p>No. The main app is a broader study companion. The CBT Edition is a separate app focused on timed exam practice and answer review.</p></details><details class="faq-item"><summary>What happens to my study progress?</summary><p>The app includes on-device progress tracking and backup options. Check the backup area in the app to manage your own data.</p></details><details class="faq-item"><summary>How do I install it?</summary><p>Download the APK, open the downloaded file on your Android device and follow the installation prompts. Android may ask you to confirm that you trust the source.</p></details><details class="faq-item"><summary>How do I get help or report an issue?</summary><p>Contact EDDI DIGITAL on WhatsApp and mention EDDI STUDY HUB and the issue you encountered.</p></details></div></div></section>
-<section class="download" id="download"><div class="container"><div class="download-box"><span class="eyebrow">Get the app</span><h2>Ready to get started?</h2><p>Download the Android APK. Check the version and file size above before installing.</p><a class="button primary" href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.1/EDDI.STUDY.HUB-v1.0.1.apk">Download EDDI STUDY HUB</a><p class="small-note">Android APK · Version 1.0.1 · 37.6 MB. Your device may ask you to allow installation from your browser.</p></div></div></section>
+<section class="download" id="download"><div class="container"><div class="download-box"><span class="eyebrow">Get the app</span><h2>Ready to get started?</h2><p>Download the Android APK. Check the version and file size above before installing.</p><a class="button primary" data-app-slug="eddi-study-hub" href="https://github.com/itzeddi712-maker/eddi-digital-website/releases/download/v1.0.1/EDDI.STUDY.HUB-v1.0.1.apk">Download EDDI STUDY HUB</a><p class="small-note">Android APK · Version 1.0.1 · 37.6 MB. Your device may ask you to allow installation from your browser.</p></div></div></section>
 <div class="container more">Looking for the other edition? <a href="study-hub-cbt.html">EDDI STUDY HUB — CBT Edition</a>.</div>
 </main>
 <footer><div class="container footer"><span>© <span id="year"></span> EDDI DIGITAL. All rights reserved.</span><span>Technology, made useful. <strong>運命</strong></span></div></footer>
@@ -219,5 +226,70 @@ h1 span{background:linear-gradient(100deg,#D1C2FF,#A78BFA,#EEE8FF);background-cl
   document.documentElement.classList.add("motion-ready");
 })();
 </script>
+
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const analyticsClient = createClient(
+      "https://bpihuuuwnoawcqhjvsqc.supabase.co",
+      "sb_publishable_r8zQxBPSo8MRtQEIUMQC9A_kzygqnO1"
+    );
+
+    function getVisitorId() {
+      const key = "eddi_analytics_visitor_id";
+      try {
+        let id = localStorage.getItem(key);
+        if (!id) {
+          id = window.crypto?.randomUUID?.()
+            || "visitor-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+          localStorage.setItem(key, id);
+        }
+        return id;
+      } catch {
+        return "visitor-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+      }
+    }
+
+    const visitorId = getVisitorId();
+
+    async function recordAnalytics(eventType) {
+      return analyticsClient.from("site_analytics").insert({
+        event_type: eventType,
+        visitor_id: visitorId,
+        page_path: window.location.pathname || "/",
+        app_slug: eventType === "app_download" ? "eddi-study-hub" : null,
+        referrer: document.referrer || null
+      });
+    }
+
+    recordAnalytics("page_view").then(({ error }) => {
+      if (error) console.warn("Product page analytics could not be recorded.", error);
+    });
+
+    const downloadLink = document.querySelector('[data-app-slug="eddi-study-hub"]');
+    if (downloadLink) {
+      downloadLink.addEventListener("click", async (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+
+        let navigated = false;
+        const navigate = () => {
+          if (navigated) return;
+          navigated = true;
+          window.location.assign(downloadLink.href);
+        };
+
+        const fallback = window.setTimeout(navigate, 1000);
+        try {
+          const { error } = await recordAnalytics("app_download");
+          if (error) console.warn("Download click could not be recorded.", error);
+        } finally {
+          window.clearTimeout(fallback);
+          navigate();
+        }
+      });
+    }
+  </script>
 
 </body></html>
