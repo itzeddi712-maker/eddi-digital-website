@@ -917,7 +917,138 @@
       .product-card, .app-download-card { transition: none; }
     }
 
-  </style>
+  
+
+    /* Services and contact refinement */
+    .service-intro {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 720px;
+      margin: -8px 0 28px;
+    }
+    .service-intro-line {
+      flex: 0 0 34px;
+      height: 1px;
+      background: linear-gradient(90deg, #B49BFF, rgba(180,155,255,.12));
+    }
+    .service-intro p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 270px;
+      padding: 25px 27px 28px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(167,139,250,.09), transparent 48%),
+        linear-gradient(150deg, rgba(29,27,40,.98), rgba(17,17,25,.98));
+      border-color: rgba(190,176,230,.12);
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 18px auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(190,168,255,.65), transparent);
+      opacity: .7;
+    }
+    .service-number {
+      display: block;
+      color: #B9A5F5;
+      font: 700 9px/1.4 Inter, sans-serif;
+      letter-spacing: 1.8px;
+      margin-bottom: 20px;
+    }
+    .service-icon {
+      margin-bottom: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 7px 22px rgba(100,65,170,.10);
+    }
+    .service-card h3 {
+      letter-spacing: -.35px;
+      margin-bottom: 9px;
+    }
+    .service-card p {
+      line-height: 1.85;
+      max-width: 330px;
+    }
+    .service-card:hover {
+      border-color: rgba(183,151,255,.42);
+      box-shadow: 0 16px 34px rgba(0,0,0,.18);
+    }
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(167,139,250,.17), transparent 58%),
+        linear-gradient(145deg, #1D1928, #101016 76%);
+      border-color: rgba(167,139,250,.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 22px 55px rgba(0,0,0,.18);
+    }
+    .contact-panel h2 {
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      letter-spacing: -1.6px;
+    }
+    .contact-panel > p:not(.eyebrow):not(.contact-note) {
+      line-height: 1.9;
+    }
+    .contact-topics {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 0 auto 25px;
+    }
+    .contact-topics span {
+      padding: 7px 12px;
+      border: 1px solid rgba(190,176,230,.15);
+      border-radius: 999px;
+      background: rgba(255,255,255,.025);
+      color: #D0C9DD;
+      font-size: 10px;
+      letter-spacing: .2px;
+    }
+    .contact-button {
+      min-width: 220px;
+      display: inline-flex;
+      gap: 13px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 9px 25px rgba(145,112,228,.17);
+    }
+    .contact-button span:last-child {
+      font-size: 16px;
+      line-height: 1;
+    }
+    .contact-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 30px rgba(145,112,228,.24);
+    }
+    .contact-note {
+      margin-top: 16px !important;
+      margin-bottom: 0 !important;
+      font-size: 11px !important;
+      letter-spacing: .15px;
+    }
+    .service-card:focus-within,
+    .contact-button:focus-visible {
+      outline: 2px solid #C8B7FF;
+      outline-offset: 4px;
+    }
+    @media (max-width: 760px) {
+      .service-card { min-height: auto; }
+      .service-intro { margin-top: -15px; margin-bottom: 23px; }
+      .contact-panel { padding: 40px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .service-card, .contact-button { transition: none !important; }
+    }
+</style>
 </head>
 
 <body>
@@ -1011,8 +1142,14 @@
           <p>Practical technology for individuals, businesses and organisations.</p>
         </div>
 
+        <div class="service-intro">
+          <span class="service-intro-line"></span>
+          <p>From a first idea to a useful digital experience, we focus on clarity, function and thoughtful design.</p>
+        </div>
+
         <div class="service-grid">
           <article class="service-card">
+            <span class="service-number">01 / WEB</span>
             <div class="service-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/>
@@ -1033,6 +1170,7 @@
           </article>
 
           <article class="service-card">
+            <span class="service-number">02 / APPS</span>
             <div class="service-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="5" y="2.5" width="14" height="19" rx="3"/>
@@ -1053,6 +1191,7 @@
           </article>
 
           <article class="service-card">
+            <span class="service-number">03 / SOFTWARE</span>
             <div class="service-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2.5" y="3" width="19" height="18" rx="2.5"/>
@@ -1166,23 +1305,30 @@
     <section id="contact">
       <div class="container">
         <div class="contact-panel">
-          <p class="eyebrow">Get in touch</p>
-          <h2>Have an idea worth building?</h2>
+          <p class="eyebrow">Start a conversation</p>
+          <h2>Let's make a useful idea happen.</h2>
           <p>
-            We're interested in practical ideas, digital projects
-            and opportunities to create useful technology.
+            Have a project in mind, a question about one of our products
+            or an idea you'd like to explore? Tell us about it.
           </p>
+
+          <div class="contact-topics" aria-label="Ways to get in touch">
+            <span>Project enquiries</span>
+            <span>Product questions</span>
+            <span>Collaborations</span>
+          </div>
 
           <a
             href="https://wa.me/2348148916604"
-            class="button button-primary"
+            class="button button-primary contact-button"
             target="_blank"
             rel="noopener noreferrer">
-            Contact us on WhatsApp
+            <span>Continue on WhatsApp</span>
+            <span aria-hidden="true">↗</span>
           </a>
 
           <p class="contact-note">
-            Reach EDDI DIGITAL directly on WhatsApp.
+            Direct contact with EDDI DIGITAL. No public email form.
           </p>
         </div>
       </div>
