@@ -9,7 +9,7 @@
   <title>EDDI DIGITAL — Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#08080C;--panel:#12121A;--panel2:#1B1A25;--panel3:#242232;--purple:#A78BFA;--purple2:#7C5CC4;--white:#F7F5FC;--muted:#A7A3B4;--border:rgba(190,176,230,.13);--red:#F0808C;--green:#8CCDB0;--shadow:0 24px 70px rgba(0,0,0,.34)}
@@ -362,7 +362,54 @@
       .panel { padding:16px; }
     }
 
-  </style>
+
+    /* Unified EDDI DIGITAL executive typography and restrained lighting */
+    body { font-family: Inter, sans-serif; letter-spacing: -.08px; }
+    h1, h2, h3, .brand, .nav-btn, .page-head h1, .stat strong,
+    .panel h2, .btn, .small-btn, label, th, .tag {
+      font-family: "Space Grotesk", Inter, sans-serif;
+    }
+    h1, h2, h3 { letter-spacing: -.45px; }
+    .topbar {
+      background: rgba(8,8,12,.94);
+      border-bottom-color: rgba(190,176,230,.14);
+      backdrop-filter: blur(18px);
+    }
+    .sidebar, .stat, .panel {
+      background: linear-gradient(150deg, rgba(29,27,40,.96), rgba(17,17,25,.98));
+      border-color: rgba(190,176,230,.14);
+      box-shadow: 0 16px 42px rgba(0,0,0,.15);
+    }
+    .nav-btn { font-size: 12px; font-weight: 600; letter-spacing: .05px; }
+    .nav-btn.active {
+      background: linear-gradient(100deg, rgba(167,139,250,.17), rgba(167,139,250,.07));
+      border-color: rgba(180,155,255,.25);
+      color: #D8CCFF;
+    }
+    .stat { transition: transform .22s ease, border-color .22s ease; }
+    .stat:hover { transform: translateY(-2px); border-color: rgba(180,155,255,.3); }
+    .panel { border-radius: 15px; }
+    .panel h2 { font-size: 15px; font-weight: 650; }
+    .btn, .small-btn { font-weight: 650; }
+    .btn-primary {
+      background: linear-gradient(135deg,#B9A3FF,#9271E4);
+      box-shadow: 0 8px 24px rgba(145,112,228,.18);
+    }
+    input, textarea, select { font-family: Inter, sans-serif; }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(180,155,255,.72);
+      box-shadow: 0 0 0 3px rgba(167,139,250,.09);
+    }
+    .message-card { border-color: rgba(190,176,230,.12); }
+    .tag { letter-spacing: .2px; }
+    @media(max-width:560px) {
+      .stat:hover { transform: none; }
+      .nav-btn { font-size: 11px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .stat:hover { transform: none; }
+    }
+\n  </style>
 </head>
 <body>
   <section id="authView" class="auth-wrap">
