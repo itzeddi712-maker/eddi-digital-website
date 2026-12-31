@@ -138,6 +138,7 @@
         <button class="nav-btn" data-page="apps"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span>Applications</button>
         <button class="nav-btn" data-page="messages"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Messages</button>
         <button class="nav-btn" data-page="announcements"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h11M4 20h8"/></svg></span>Announcements</button>
+        <button class="nav-btn" data-page="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span>Analytics</button>
       </aside>
       <main class="main">
         <section id="overviewPage">
@@ -148,11 +149,44 @@
             <div class="stat"><span>New messages</span><strong id="statMessages">—</strong></div>
             <div class="stat"><span>Announcements</span><strong id="statAnnouncements">—</strong></div>
           </div>
-          <div class="panel"><h2>Quick information</h2><p class="muted" style="font-size:12px">Manage application details and download links, publish announcements, and review messages sent through the website. Website visitor statistics remain available in Vercel Analytics.</p></div>
+          <div class="panel"><h2>Quick information</h2><p class="muted" style="font-size:12px">Manage applications, review messages, publish announcements and monitor website visitors and app downloads from Analytics.</p></div>
           <div class="panel"><h2>Recent contact messages</h2><div id="recentMessages" class="empty">Loading…</div></div>
         </section>
 
-        <section id="appsPage" class="hidden">
+        
+        <section class="hidden" id="analyticsPage">
+          <div class="page-head">
+            <div><div class="eyebrow">Performance</div><h1>Website analytics</h1><p>Understand visits and application download activity.</p></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>Unique visitors</span><strong id="analyticsVisitors">—</strong></div>
+            <div class="stat"><span>Page views</span><strong id="analyticsViews">—</strong></div>
+            <div class="stat"><span>Website download clicks</span><strong id="analyticsClicks">—</strong></div>
+            <div class="stat"><span>GitHub APK downloads</span><strong id="githubDownloads">—</strong></div>
+          </div>
+          <div class="panel">
+            <h2>Application download activity</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Application</th><th>Website clicks</th><th>GitHub APK downloads</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>EDDI STUDY HUB</strong></td><td id="studyHubClickCount">—</td><td id="studyHubGithubCount">—</td></tr>
+                  <tr><td><strong>EDDI STUDY HUB — CBT Edition</strong></td><td id="cbtClickCount">—</td><td id="cbtGithubCount">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted" style="font-size:11px;margin-top:14px">Website clicks count people who pressed a download link. GitHub APK downloads count file download requests across published releases. Neither figure confirms an installation or identifies a unique downloader.</p>
+          </div>
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div><h2 style="margin-bottom:3px">Statistics status</h2><p class="muted" id="analyticsUpdated" style="font-size:11px">Waiting for data…</p></div>
+              <button class="small-btn" id="refreshAnalyticsBtn" type="button">Refresh statistics</button>
+            </div>
+            <p class="notice" id="analyticsNotice"></p>
+          </div>
+        </section>
+
+<section id="appsPage" class="hidden">
           <div class="page-head"><div><div class="eyebrow">Product catalogue</div><h1>Applications</h1><p>Add, edit, publish or hide applications.</p></div><button class="btn btn-primary" id="addAppBtn">+ Add application</button></div>
           <div class="panel"><div class="table-wrap"><table><thead><tr><th>Application</th><th>Version</th><th>Platform</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="appsTable"></tbody></table></div><div id="appsEmpty" class="empty hidden">No applications found.</div></div>
           <div id="appFormPanel" class="panel hidden">
@@ -386,16 +420,65 @@
     document.querySelectorAll(".nav-btn").forEach(button => {
       button.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === button));
-        ["overview","apps","messages","announcements"].forEach(page => $(page + "Page").classList.toggle("hidden", page !== button.dataset.page));
+        ["overview","apps","messages","announcements","analytics"].forEach(page => $(page + "Page").classList.toggle("hidden", page !== button.dataset.page));
         notice("");
       });
     });
 
     async function refreshAll() {
-      await Promise.all([loadApps(), loadMessages(), loadAnnouncements()]);
+      await Promise.all([loadApps(), loadMessages(), loadAnnouncements(), loadAnalytics()]);
       updateStats();
       renderRecentMessages();
     }
+
+
+    async function loadAnalytics() {
+      const noticeEl = $("analyticsNotice");
+      try {
+        const { data, error } = await supabase.rpc("get_site_analytics_summary");
+        if (error) throw error;
+        const summary = Array.isArray(data) ? data[0] : data;
+        const value = (n) => Number(n || 0).toLocaleString();
+        $("analyticsVisitors").textContent = value(summary?.unique_visitors);
+        $("analyticsViews").textContent = value(summary?.total_page_views);
+        $("analyticsClicks").textContent = value(summary?.total_download_clicks);
+        $("studyHubClickCount").textContent = value(summary?.study_hub_download_clicks);
+        $("cbtClickCount").textContent = value(summary?.cbt_download_clicks);
+        noticeEl.textContent = "";
+
+        try {
+          const response = await fetch("https://api.github.com/repos/itzeddi712-maker/eddi-digital-website/releases?per_page=100", {
+            headers: { "Accept": "application/vnd.github+json" }
+          });
+          if (!response.ok) throw new Error("GitHub download counts are temporarily unavailable.");
+          const releases = await response.json();
+          let studyHubDownloads = 0;
+          let cbtDownloads = 0;
+          releases.forEach((release) => {
+            (release.assets || []).forEach((asset) => {
+              if (!/eddi\.study\.hub/i.test(asset.name) || !/\.apk$/i.test(asset.name)) return;
+              if (/cbt/i.test(asset.name)) cbtDownloads += Number(asset.download_count || 0);
+              else studyHubDownloads += Number(asset.download_count || 0);
+            });
+          });
+          $("studyHubGithubCount").textContent = value(studyHubDownloads);
+          $("cbtGithubCount").textContent = value(cbtDownloads);
+          $("githubDownloads").textContent = value(studyHubDownloads + cbtDownloads);
+        } catch (githubError) {
+          $("studyHubGithubCount").textContent = "Unavailable";
+          $("cbtGithubCount").textContent = "Unavailable";
+          $("githubDownloads").textContent = "Unavailable";
+          noticeEl.textContent = githubError.message || "GitHub download counts could not be loaded.";
+        }
+        $("analyticsUpdated").textContent = "Last updated " + new Date().toLocaleString();
+      } catch (error) {
+        ["analyticsVisitors","analyticsViews","analyticsClicks","studyHubClickCount","cbtClickCount"].forEach((id) => { $(id).textContent = "—"; });
+        noticeEl.textContent = error.message || "Analytics could not be loaded.";
+        $("analyticsUpdated").textContent = "Statistics could not be refreshed.";
+      }
+    }
+
+    $("refreshAnalyticsBtn").addEventListener("click", loadAnalytics);
 
     async function loadApps() {
       const { data, error } = await supabase.from("applications").select("*").order("sort_order").order("created_at", {ascending:false});
