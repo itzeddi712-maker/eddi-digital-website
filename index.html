@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090D">
+  <meta name="theme-color" content="#08080C">
   <meta name="google-site-verification" content="mbAFBZ-cjfhgJ0pNfTfG7grYRY2FgIFkfCY6Uh--rD0">
 
   <title>EDDI DIGITAL | Website Development, Apps & Software</title>
@@ -1064,7 +1064,40 @@
     @media (prefers-reduced-motion: reduce) {
       .service-card, .contact-button { transition: none !important; }
     }
-</style>
+
+    /* Shared EDDI DIGITAL palette — aligned with the About page */
+    :root {
+      --bg: #08080C;
+      --surface: #12121A;
+      --surface-light: #1B1A25;
+      --purple: #A78BFA;
+      --white: #F7F5FC;
+      --muted: #A7A3B4;
+      --border: rgba(190,176,230,.13);
+      --eddi-lilac: #D1C2FF;
+      --eddi-ice: #EEE8FF;
+    }
+    .eyebrow, .product-label, .product-link, .text-link { color: #B9A5F5; }
+    h1 span {
+      background: linear-gradient(100deg, #D1C2FF, #A78BFA, #EEE8FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .button-primary, .app-download-button {
+      background: linear-gradient(120deg, #C4B0FF 0%, #A78BFA 52%, #8F70DE 100%);
+    }
+    .button-secondary:hover, .nav-contact:hover {
+      border-color: rgba(196,176,255,.62);
+      background: rgba(167,139,250,.07);
+    }
+    .service-card, .product-card, .app-download-card {
+      border-color: rgba(190,176,230,.13);
+    }
+    .contact-topics span { border-color: rgba(190,176,230,.18); color: #D1CADD; }
+    :focus-visible { outline-color: #D1C2FF; }
+
+  </style>
 </head>
 
 <body>
