@@ -519,6 +519,7 @@
             <div class="stat"><span>Applications</span><strong id="statApps">—</strong></div>
             <div class="stat"><span>Published apps</span><strong id="statPublished">—</strong></div>
             <div class="stat"><span>New messages</span><strong id="statMessages">—</strong></div>
+            <div class="stat"><span>New feedback</span><strong id="statFeedback">—</strong></div>
             <div class="stat"><span>Announcements</span><strong id="statAnnouncements">—</strong></div>
           </div>
           <div class="panel"><h2>Quick information</h2><p class="muted" style="font-size:12px">Manage applications, review messages, publish announcements and monitor website visitors and app downloads from Analytics.</p></div>
@@ -917,7 +918,7 @@
       messagesCache = data || [];
       $("messagesList").innerHTML = messagesCache.length ? messagesCache.map(message => `
         <article class="message-card">
-          <div class="message-top"><div><h3>${safe(message.subject)}</h3><div class="message-meta">${safe(message.name)} · ${safe(message.email || "No email")} · ${dateText(message.created_at)}</div></div>
+          <div class="message-top"><div><h3>${safe(message.subject)}</h3>${message.subject.startsWith("Website feedback ·") ? '<span class="tag">FEEDBACK</span>' : ""}<div class="message-meta">${safe(message.name)} · ${safe(message.email || "No email")} · ${dateText(message.created_at)}</div></div>
           <span class="tag ${message.status === "new" ? "red" : message.status === "resolved" ? "green" : ""}">${safe(message.status)}</span></div>
           <p>${safe(message.message)}</p>
           <div class="actions-cell">
@@ -933,7 +934,7 @@
     }
     function renderRecentMessages() {
       const recent = messagesCache.slice(0,4);
-      $("recentMessages").innerHTML = recent.length ? recent.map(m => `<div class="message-card"><div class="message-top"><strong style="font-size:12px">${safe(m.subject)}</strong><span class="tag ${m.status==="new"?"red":""}">${safe(m.status)}</span></div><div class="message-meta">${safe(m.name)} · ${dateText(m.created_at)}</div></div>`).join("") : "No contact messages yet.";
+      $("recentMessages").innerHTML = recent.length ? recent.map(m => `<div class="message-card"><div class="message-top"><strong style="font-size:12px">${safe(m.subject)}</strong><span class="tag ${m.subject.startsWith("Website feedback ·")?"":""} ${m.status==="new"?"red":""}">${safe(m.status)}</span></div><div class="message-meta">${safe(m.name)} · ${dateText(m.created_at)}</div></div>`).join("") : "No contact messages yet.";
     }
 
     async function loadAnnouncements() {
@@ -975,6 +976,7 @@
       $("statApps").textContent=appsCache.length;
       $("statPublished").textContent=appsCache.filter(a=>a.is_published).length;
       $("statMessages").textContent=messagesCache.filter(m=>m.status==="new").length;
+      $("statFeedback").textContent=messagesCache.filter(m=>m.subject.startsWith("Website feedback ·") && m.status==="new").length;
       $("statAnnouncements").textContent=announcementsCache.filter(a=>a.is_published).length;
     }
 
