@@ -1418,10 +1418,30 @@
       .logo, .nav-links a::after, .button { transition: none !important; }
     }
 
-  </style>
+  
+    /* Accessible keyboard navigation */
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: 12px;
+      left: 12px;
+      padding: 11px 15px;
+      border: 1px solid rgba(196,176,255,.5);
+      border-radius: 9px;
+      background: #EEE8FF;
+      color: #100C19;
+      font-size: 13px;
+      font-weight: 700;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 2px solid #D1C2FF; outline-offset: 4px; }
+</style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <nav class="container">
       <a href="index.html#home" class="brand" aria-label="EDDI DIGITAL home">
@@ -1450,7 +1470,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero container" id="home">
       <div class="hero-content">
         <p class="eyebrow"><span class="eyebrow-mark"></span> Independent technology brand</p>
