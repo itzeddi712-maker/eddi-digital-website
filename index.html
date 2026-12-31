@@ -859,6 +859,22 @@
       min-height: 286px;
       transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
     }
+    .app-details-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #C5B4FF;
+      font-size: 12px;
+      font-weight: 700;
+      margin: -8px 0 18px;
+      transition: opacity .2s ease;
+    }
+    .app-details-link:hover { opacity: .75; }
+    .app-details-link:focus-visible {
+      outline: 2px solid #D8CBFF;
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
     .app-download-meta {
       color: #C1BBCF;
       font-size: 12px;
@@ -1109,6 +1125,7 @@
                 Your digital learning companion, designed
                 to support your study experience.
               </p>
+              <a class="app-details-link" href="study-hub.html">Explore app details ↗</a>
               <span class="app-download-meta">APK · 37.6 MB</span>
               <a
                 class="app-download-button"
@@ -1126,6 +1143,7 @@
                 A computer-based testing application
                 for practice and examinations.
               </p>
+              <a class="app-details-link" href="study-hub-cbt.html">Explore app details ↗</a>
               <span class="app-download-meta">APK · 3.90 MB</span>
               <a
                 class="app-download-button"
